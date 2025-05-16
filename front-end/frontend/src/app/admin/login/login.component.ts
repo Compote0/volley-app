@@ -1,4 +1,4 @@
-import { AuthService } from '../../service/auth.service';
+import { AuthService } from '../../core/service/auth.service';
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
