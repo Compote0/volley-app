@@ -16,25 +16,24 @@ public class MatchController {
     @Autowired
     private MatchRepository matchRepository;
 
-    // 🔹 Obtenir tous les matchs
+
     @GetMapping
     public List<Match> getAllMatches() {
         return matchRepository.findAll();
     }
 
-    // 🔹 Obtenir un match par ID
+
     @GetMapping("/{id}")
     public Match getMatchById(@PathVariable Long id) {
         return matchRepository.findById(id).orElse(null);
     }
 
-    // 🔹 Ajouter un nouveau match
+
     @PostMapping
     public Match createMatch(@RequestBody Match match) {
         return matchRepository.save(match);
     }
 
-    // 🔹 Mettre à jour un match
     @PutMapping("/{id}")
     public Match updateMatch(@PathVariable Long id, @RequestBody Match matchDetails) {
         return matchRepository.findById(id).map(match -> {
@@ -48,7 +47,8 @@ public class MatchController {
         }).orElse(null);
     }
 
-    // 🔹 Supprimer un match
+
+
     @DeleteMapping("/{id}")
     public void deleteMatch(@PathVariable Long id) {
         matchRepository.deleteById(id);
