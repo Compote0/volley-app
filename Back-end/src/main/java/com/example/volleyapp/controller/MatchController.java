@@ -1,10 +1,9 @@
 package com.example.volleyapp.controller;
 
-
 import com.example.volleyapp.model.Match;
+import com.example.volleyapp.repository.MatchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.example.volleyapp.repository.MatchRepository;
 
 import java.util.List;
 
@@ -16,18 +15,15 @@ public class MatchController {
     @Autowired
     private MatchRepository matchRepository;
 
-
     @GetMapping
     public List<Match> getAllMatches() {
         return matchRepository.findAll();
     }
 
-
     @GetMapping("/{id}")
     public Match getMatchById(@PathVariable Long id) {
         return matchRepository.findById(id).orElse(null);
     }
-
 
     @PostMapping
     public Match createMatch(@RequestBody Match match) {
@@ -46,8 +42,6 @@ public class MatchController {
             return matchRepository.save(match);
         }).orElse(null);
     }
-
-
 
     @DeleteMapping("/{id}")
     public void deleteMatch(@PathVariable Long id) {

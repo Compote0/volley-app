@@ -18,4 +18,8 @@ public class Utilisateur {
     private String username;
     private String password;
     private String role;
+
+    @ManyToOne
+    @JoinColumn(name = "equipe_id")
+    private Equipe equipe;
 }
