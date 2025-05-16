@@ -1,38 +1,32 @@
+// login.component.ts
 import { Component } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { AuthService } from '../../service/auth.service';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
-  template: `
-  <form (submit)="onSubmit()">
-    <input type="text" placeholder="Username" [(ngModel)]="username" name="username" required />
-    <input type="password" placeholder="Password" [(ngModel)]="password" name="password" required />
-    <button type="submit">Se connecter</button>
-    <p *ngIf="errorMsg" style="color:red;">{{errorMsg}}</p>
-  </form>
-  `
+  templateUrl: './login.component.html'
 })
 export class LoginComponent {
-  username = '';
-  password = '';
-  errorMsg = '';
+  loginForm: FormGroup;
+  errorMessage: string | null = null;
 
-  constructor(private authService: AuthService) {}
+  constructor(private fb: FormBuilder, private authService: AuthService) {
+    this.loginForm = this.fb.group({
+      username: [''],
+      password: ['']
+    });
+  }
 
   onSubmit() {
-    this.authService.login(this.username, this.password).subscribe({
-      next: (response) => {
-        if (response.status === 200) {
-          this.authService.setLoggedIn(true);
-          this.errorMsg = '';
-          alert('Connexion réussie !');
-          // ici tu peux router vers la page admin par exemple
-        }
+    const { username, password } = this.loginForm.value;
+    this.authService.login(username, password).subscribe({
+      next: (res) => {
+        // gérer succès : par exemple, rediriger vers dashboard matches
+        console.log('Login réussi', res);
       },
-      error: () => {
-        this.errorMsg = 'Échec de la connexion, vérifiez vos identifiants.';
-        this.authService.setLoggedIn(false);
+      error: (err) => {
+        this.errorMessage = 'Login ou mot de passe incorrect';
       }
     });
   }

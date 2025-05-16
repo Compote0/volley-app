@@ -1,1 +1,8 @@
-<p>login works!</p>
+<!-- login.component.html -->
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <input formControlName="username" placeholder="Nom d'utilisateur" required />
+  <input formControlName="password" type="password" placeholder="Mot de passe" required />
+  <button type="submit">Se connecter</button>
+</form>
+
+<div *ngIf="errorMessage" style="color:red">{{ errorMessage }}</div>
