@@ -1,8 +1,9 @@
 package com.example.volleyapp.controller;
 
 import com.example.volleyapp.model.Match;
-import com.example.volleyapp.repository.MatchRepository;
+import com.example.volleyapp.service.MatchService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,38 +14,35 @@ import java.util.List;
 public class MatchController {
 
     @Autowired
-    private MatchRepository matchRepository;
+    private MatchService matchService;
 
     @GetMapping
     public List<Match> getAllMatches() {
-        return matchRepository.findAll();
+        return matchService.getAllMatches();
     }
 
     @GetMapping("/{id}")
-    public Match getMatchById(@PathVariable Long id) {
-        return matchRepository.findById(id).orElse(null);
+    public ResponseEntity<Match> getMatchById(@PathVariable Long id) {
+        return matchService.getMatchById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     public Match createMatch(@RequestBody Match match) {
-        return matchRepository.save(match);
+        return matchService.createMatch(match);
     }
 
     @PutMapping("/{id}")
-    public Match updateMatch(@PathVariable Long id, @RequestBody Match matchDetails) {
-        return matchRepository.findById(id).map(match -> {
-            match.setEquipeA(matchDetails.getEquipeA());
-            match.setEquipeB(matchDetails.getEquipeB());
-            match.setDateHeure(matchDetails.getDateHeure());
-            match.setLieu(matchDetails.getLieu());
-            match.setScoreA(matchDetails.getScoreA());
-            match.setScoreB(matchDetails.getScoreB());
-            return matchRepository.save(match);
-        }).orElse(null);
+    public ResponseEntity<Match> updateMatch(@PathVariable Long id, @RequestBody Match matchDetails) {
+        return matchService.updateMatch(id, matchDetails)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
-    public void deleteMatch(@PathVariable Long id) {
-        matchRepository.deleteById(id);
+    public ResponseEntity<Void> deleteMatch(@PathVariable Long id) {
+        matchService.deleteMatch(id);
+        return ResponseEntity.noContent().build();
     }
 }
