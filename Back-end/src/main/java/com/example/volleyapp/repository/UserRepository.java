@@ -1,7 +1,7 @@
-package repository;
+package com.example.volleyapp.repository;
 
 
-import model.Utilisateur;
+import com.example.volleyapp.model.Utilisateur;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;

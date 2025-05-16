@@ -1,12 +1,12 @@
-package service;
+package com.example.volleyapp.service;
 
 
 
-import model.Utilisateur;
+import com.example.volleyapp.model.Utilisateur;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.stereotype.Service;
-import repository.UserRepository;
+import com.example.volleyapp.repository.UserRepository;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {

@@ -1,12 +1,12 @@
-package config;
+package com.example.volleyapp.config;
 
 
-import model.Utilisateur;
+import com.example.volleyapp.model.Utilisateur;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
-import repository.UserRepository;
+import com.example.volleyapp.repository.UserRepository;
 
 @Component
 public class DataInitializer {
