@@ -10,7 +10,7 @@ export class MatchService {
   private baseUrl = 'http://localhost:8080/api/admin/matches';
   private authHeader: HttpHeaders | null = null;
 
-  constructor(private http: HttpClient, private authService: AuthService) {}
+  constructor(private http: HttpClient) {}
 
   setAuth(username: string, password: string) {
     this.authHeader = new HttpHeaders({

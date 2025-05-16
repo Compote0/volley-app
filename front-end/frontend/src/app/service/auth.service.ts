@@ -1,31 +1,31 @@
-// src/app/services/auth.service.ts
+// auth.service.ts
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, Observable, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { tap } from 'rxjs/operators';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private authUrl = 'http://localhost:8080/api/admin/matches/recent';  // exemple d’URL sécurisée
-  private loggedIn = new BehaviorSubject<boolean>(false);
+  private apiUrl = 'http://localhost:8080/api/auth'; // adapter selon ton backend
 
   constructor(private http: HttpClient) {}
 
   login(username: string, password: string): Observable<any> {
-    const headers = new HttpHeaders({
-      'Authorization': 'Basic ' + btoa(username + ':' + password)
-    });
-
-    // Test de connexion : récupérer la liste des matchs récents
-    return this.http.get(this.authUrl, { headers, observe: 'response' });
+    return this.http.post<any>(`${this.apiUrl}/login`, { username, password })
+      .pipe(
+        tap(response => {
+          localStorage.setItem('token', response.token); // stocker token JWT
+        })
+      );
   }
 
-  setLoggedIn(value: boolean) {
-    this.loggedIn.next(value);
+  logout() {
+    localStorage.removeItem('token');
   }
 
-  isLoggedIn(): Observable<boolean> {
-    return this.loggedIn.asObservable();
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
   }
 }
