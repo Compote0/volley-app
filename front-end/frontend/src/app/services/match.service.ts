@@ -16,7 +16,7 @@ export interface Match {
   providedIn: 'root',
 })
 export class MatchService {
-  private apiUrl = 'http://localhost:8080/matchs';
+  private apiUrl = 'http://localhost:8080/api/matches';
 
   constructor(private http: HttpClient) {}
 
