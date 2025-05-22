@@ -5,16 +5,23 @@ import { MatchDetailComponent } from './public/match-detail/match-detail.compone
 import { MatchFormComponent } from './admin/match-form/match-form.component';
 import { LoginComponent } from './admin/login/login.component';
 
+import { AuthGuard } from './services/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'matchs', pathMatch: 'full' },
-  { path: 'matchs', component: MatchListComponent },
-  { path: 'matchs/:id', component: MatchDetailComponent },
-  { path: 'admin/matchs/new', component: MatchFormComponent }, // ✅ Ajout ici
-  { path: 'admin/matchs/edit/:id', component: MatchFormComponent },
+  { path: 'matchs', component: MatchListComponent, canActivate: [AuthGuard] },
+  {
+    path: 'matchs/:id',
+    component: MatchDetailComponent,
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'admin/matchs/edit/:id',
+    component: MatchFormComponent,
+    canActivate: [AuthGuard],
+  },
   { path: 'login', component: LoginComponent },
 ];
-
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
