@@ -1,12 +1,11 @@
 <nav class="navbar">
   <div class="logo">
-  <span class="fade-cyan">Volley</span><span class="fade-magenta">App</span>
-</div>
-<div class="username" *ngIf="username">
-  Connecté en tant que <strong>{{ username }}</strong>
-</div>
+    <span class="fade-cyan">Volley</span><span class="fade-magenta">App</span>
+  </div>
 
-
+  <div class="username" *ngIf="username">
+    Connecté en tant que <strong>{{ username }}</strong>
+  </div>
 
   <button class="burger" (click)="toggleMenu()">
     <span></span>
@@ -15,8 +14,18 @@
   </button>
 
   <ul [class.active]="menuOpen" class="nav-links">
-    <li><a routerLink="/matchs">Matches</a></li>
-    <li><a routerLink="/admin/matchs/new">Créer un match</a></li>
+  
+    <li><a routerLink="/matchs">Matchs</a></li>
+
+
+    <li *ngIf="isUser()"><a routerLink="/matchs-en-direct">Matchs en direct</a></li>
+    <li *ngIf="isUser()"><a routerLink="/matchs-termines">Matchs terminés</a></li>
+
+
+    <li *ngIf="isAdmin()"><a routerLink="/admin/matchs/new">Créer un match</a></li>
+    <li *ngIf="isAdmin()"><a routerLink="/admin/matchs/edit">Modifier un match</a></li>
+
+
     <li><a (click)="logout()">Déconnexion</a></li>
   </ul>
 </nav>
