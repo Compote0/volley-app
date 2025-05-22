@@ -10,10 +10,17 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent {
+  menuOpen = false;
+
   constructor(private router: Router) {}
 
-  logout(): void {
-    // Ici, tu peux aussi ajouter une logique pour supprimer le token d'auth
-    this.router.navigate(['/login']);
+  toggleMenu() {
+    this.menuOpen = !this.menuOpen;
+  }
+
+  logout() {
+    localStorage.removeItem('user');
+    location.href = '/login';
   }
 }
+

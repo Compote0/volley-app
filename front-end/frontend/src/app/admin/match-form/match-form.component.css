@@ -104,3 +104,53 @@ button::before {
 button:hover::before {
   left: 0;
 }
+@media (max-width: 768px) {
+  .match-list-container {
+    margin: 2rem 1rem;
+    padding: 1.5rem;
+  }
+
+  .match-card {
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-container {
+    margin: 4rem 1rem;
+    padding: 2rem 1.5rem;
+  }
+
+  input, button {
+    font-size: 0.9rem;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  nav a {
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .match-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-container {
+    margin-top: 5rem;
+  }
+
+  button {
+    width: 100%;
+    text-align: center;
+  }
+}
