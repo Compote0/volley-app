@@ -7,8 +7,9 @@ import { CommonModule } from '@angular/common';
   selector: 'app-login',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule], // 👈 ici !
-  templateUrl: './login.component.html',
+  templateUrl: '../login/login.component.html',
   styleUrls: ['./login.component.css']
+ 
 })
 export class LoginComponent {
   loginForm: FormGroup;
