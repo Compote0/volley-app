@@ -1,23 +1,34 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { MatchListComponent } from './public/match-list/match-list.component';
-import { MatchDetailComponent } from './public/match-detail/match-detail.component';
-import { MatchFormComponent } from './admin/match-form/match-form.component';
-import { LoginComponent } from './admin/login/login.component';
-
+import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'matchs', pathMatch: 'full' },
-  { path: 'matchs', component: MatchListComponent },
-  { path: 'matchs/:id', component: MatchDetailComponent },
-  { path: 'admin/matchs/new', component: MatchFormComponent }, // ✅ Ajout ici
-  { path: 'admin/matchs/edit/:id', component: MatchFormComponent },
-  { path: 'login', component: LoginComponent },
+  {
+    path: '',
+    redirectTo: 'matchs',
+    pathMatch: 'full'
+  },
+  {
+    path: 'matchs',
+    loadComponent: () =>
+      import('./public/match-list/match-list.component').then(m => m.MatchListComponent)
+  },
+  {
+    path: 'matchs/:id',
+    loadComponent: () =>
+      import('./public/match-detail/match-detail.component').then(m => m.MatchDetailComponent)
+  },
+  {
+    path: 'admin/matchs/new',
+    loadComponent: () =>
+      import('./admin/match-form/match-form.component').then(m => m.MatchFormComponent)
+  },
+  {
+    path: 'admin/matchs/edit/:id',
+    loadComponent: () =>
+      import('./admin/match-form/match-form.component').then(m => m.MatchFormComponent)
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./admin/login/login.component').then(m => m.LoginComponent)
+  }
 ];
-
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule],
-})
-export class AppRoutingModule {}

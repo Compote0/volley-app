@@ -1,57 +1,49 @@
-.main-navbar {
-  width: 100%;
+.navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.2rem 3rem;
-  background: rgba(0, 0, 0, 0.75);
+  padding: 1rem 2rem;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   position: fixed;
+  width: 100%;
   top: 0;
-  z-index: 100;
-  backdrop-filter: blur(8px);
+  z-index: 999;
 }
 
-.nav-logo a {
-  font-size: 1.6rem;
-  font-weight: bold;
-  text-decoration: none;
+.navbar-brand {
+  font-size: 1.8rem;
   background: linear-gradient(to right, #00ffff, #ff00ff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.nav-links {
+.navbar-links {
   list-style: none;
   display: flex;
   gap: 2rem;
-  padding: 0;
-  margin: 0;
 }
 
-.nav-links li a {
+.navbar-links li a {
+  color: white;
   text-decoration: none;
-  color: #ccc;
-  font-weight: 500;
-  transition: color 0.3s ease;
+  font-weight: 600;
   position: relative;
+  transition: color 0.3s ease;
 }
 
-.nav-links li a::after {
+.navbar-links li a::after {
   content: '';
   position: absolute;
-  width: 0;
-  height: 2px;
-  background: #ff00ff;
-  bottom: -4px;
   left: 0;
-  transition: width 0.3s ease;
+  bottom: -4px;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(to right, #00ffff, #ff00ff);
+  transition: width 0.4s ease;
 }
 
-.nav-links li a:hover::after {
+.navbar-links li a:hover::after {
   width: 100%;
-}
-
-.nav-links li a.active {
-  color: #fff;
 }

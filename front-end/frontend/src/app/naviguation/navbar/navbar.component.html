@@ -1,11 +1,8 @@
-<nav class="main-navbar">
-  <div class="nav-logo">
-    <a routerLink="/">VolleyApp</a>
-  </div>
-  <ul class="nav-links">
-    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a></li>
+<nav class="navbar">
+  <div class="navbar-brand">🏐 VolleyApp</div>
+  <ul class="navbar-links">
     <li><a routerLink="/matchs" routerLinkActive="active">Matchs</a></li>
-    <li><a routerLink="/admin/matchs/new" class="nav-link">Créer un match</a></li>
-    <li><a routerLink="/login" routerLinkActive="active">Connexion</a></li>
+    <li><a routerLink="/admin/matchs/new" routerLinkActive="active">Créer un match</a></li>
+    <li><a routerLink="/login" (click)="logout()">Déconnexion</a></li>
   </ul>
 </nav>
