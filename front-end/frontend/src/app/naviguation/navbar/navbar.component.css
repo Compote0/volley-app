@@ -20,7 +20,6 @@
   background: linear-gradient(to right, #00ffff, #00ccff);
   -webkit-background-clip: text;
   background-clip: text;
-  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -72,6 +71,7 @@
 .user-info .highlight {
   background: linear-gradient(to right, #00ffff, #ff00ff);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   font-weight: bold;
 }
