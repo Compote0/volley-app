@@ -18,4 +18,6 @@ public class Match {
     private String lieu;
     private int scoreA;
     private int scoreB;
+
+    private String imagePath;
 }

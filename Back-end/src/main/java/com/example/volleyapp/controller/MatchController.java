@@ -5,7 +5,11 @@ import com.example.volleyapp.service.MatchService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -45,4 +49,45 @@ public class MatchController {
         matchService.deleteMatch(id);
         return ResponseEntity.noContent().build();
     }
+
+    // get most recent matches first
+    @GetMapping("/recents")
+    public List<Match> getRecentMatches() {
+        LocalDateTime oneWeekAgo = LocalDateTime.now().minusDays(7);
+        return matchService.getAllMatches().stream()
+                .filter(m -> m.getDateHeure().isAfter(oneWeekAgo))
+                .sorted((m1, m2) -> m2.getDateHeure().compareTo(m1.getDateHeure()))
+                .toList();
+    }
+
+    // add image
+    @PostMapping(value = "/upload", consumes = {"multipart/form-data"})
+    public ResponseEntity<Match> createMatchWithImage(
+            @RequestPart("match") Match match,
+            @RequestPart("image") MultipartFile imageFile) {
+
+        try {
+            String fileName = System.currentTimeMillis() + "_" + imageFile.getOriginalFilename();
+
+            // folder
+            String uploadDir = "uploads/images/";
+            File uploadPath = new File(uploadDir);
+            if (!uploadPath.exists()) uploadPath.mkdirs();
+
+            // save file
+            File dest = new File(uploadDir + fileName);
+            imageFile.transferTo(dest);
+
+            // update imagePath
+            match.setImagePath("/" + uploadDir + fileName);
+
+            Match savedMatch = matchService.createMatch(match);
+            return ResponseEntity.ok(savedMatch);
+
+        } catch (IOException e) {
+            return ResponseEntity.status(500).build();
+        }
+    }
+
+
 }
