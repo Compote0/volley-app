@@ -4,6 +4,7 @@ import com.example.volleyapp.model.Match;
 import com.example.volleyapp.model.StatutMatch;
 import com.example.volleyapp.service.MatchService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -33,10 +34,21 @@ public class MatchController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping
-    public Match createMatch(@RequestBody Match match) {
-        return matchService.createMatch(match);
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Match> createMatch(
+            @RequestParam("equipeA") String equipeA,
+            @RequestParam("equipeB") String equipeB,
+            @RequestParam("dateHeure") String dateHeure,
+            @RequestParam("lieu") String lieu,
+            @RequestParam("scoreA") int scoreA,
+            @RequestParam("scoreB") int scoreB,
+            @RequestParam("statut") String statut,
+            @RequestParam(value = "image", required = false) MultipartFile image
+    ) {
+        Match match = matchService.createMatch(equipeA, equipeB, dateHeure, lieu, scoreA, scoreB, statut, image);
+        return ResponseEntity.ok(match);
     }
+
 
     @PutMapping("/{id}")
     public ResponseEntity<Match> updateMatch(@PathVariable Long id, @RequestBody Match matchDetails) {
@@ -61,34 +73,8 @@ public class MatchController {
                 .toList();
     }
 
-    // add image
-    @PostMapping(value = "/upload", consumes = {"multipart/form-data"})
-    public ResponseEntity<Match> createMatchWithImage(
-            @RequestPart("match") Match match,
-            @RequestPart("image") MultipartFile imageFile) {
 
-        try {
-            String fileName = System.currentTimeMillis() + "_" + imageFile.getOriginalFilename();
 
-            // folder
-            String uploadDir = "uploads/images/";
-            File uploadPath = new File(uploadDir);
-            if (!uploadPath.exists()) uploadPath.mkdirs();
-
-            // save file
-            File dest = new File(uploadDir + fileName);
-            imageFile.transferTo(dest);
-
-            // update imagePath
-            match.setImagePath("/" + uploadDir + fileName);
-
-            Match savedMatch = matchService.createMatch(match);
-            return ResponseEntity.ok(savedMatch);
-
-        } catch (IOException e) {
-            return ResponseEntity.status(500).build();
-        }
-    }
 
     @GetMapping("/statuts")
     public StatutMatch[] getAllStatuts() {
