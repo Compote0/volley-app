@@ -28,7 +28,7 @@
 /* ---------------------- Conteneur Formulaire ---------------------- */
 .form-container {
   max-width: 600px;
-  margin: 5rem auto;
+  margin: 13rem auto 5rem auto; /* Augmenté le margin-top à 8rem */
   padding: 3rem;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);

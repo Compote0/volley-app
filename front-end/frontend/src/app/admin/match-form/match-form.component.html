@@ -1,38 +1,38 @@
+<div class="animated-background"></div>
 <div class="form-container">
   <h2>Ajouter un match</h2>
+
   <form [formGroup]="matchForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
       <label for="equipeA">Équipe A</label>
-      <input type="text" id="equipeA" formControlName="equipeA">
+      <input id="equipeA" type="text" formControlName="equipeA" />
     </div>
 
     <div class="form-group">
       <label for="equipeB">Équipe B</label>
-      <input type="text" id="equipeB" formControlName="equipeB">
+      <input id="equipeB" type="text" formControlName="equipeB" />
     </div>
 
     <div class="form-group">
-      <label for="dateHeure">Date et heure</label>
-      <input type="datetime-local" id="dateHeure" formControlName="dateHeure">
+      <label for="dateHeure">Date et Heure</label>
+      <input id="dateHeure" type="datetime-local" formControlName="dateHeure" />
     </div>
 
     <div class="form-group">
       <label for="lieu">Lieu</label>
-      <input type="text" id="lieu" formControlName="lieu">
+      <input id="lieu" type="text" formControlName="lieu" />
     </div>
 
     <div class="form-group">
       <label for="scoreA">Score Équipe A</label>
-      <input type="number" id="scoreA" formControlName="scoreA">
+      <input id="scoreA" type="number" formControlName="scoreA" />
     </div>
 
     <div class="form-group">
       <label for="scoreB">Score Équipe B</label>
-      <input type="number" id="scoreB" formControlName="scoreB">
+      <input id="scoreB" type="number" formControlName="scoreB" />
     </div>
 
-    <button type="submit" [disabled]="matchForm.invalid">
-      <span>Enregistrer</span>
-    </button>
+    <button type="submit"><span>Créer le match</span></button>
   </form>
 </div>
