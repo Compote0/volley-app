@@ -8,9 +8,8 @@ describe('MatchDetailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MatchDetailComponent]
-    })
-    .compileComponents();
+      imports: [MatchDetailComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(MatchDetailComponent);
     component = fixture.componentInstance;
