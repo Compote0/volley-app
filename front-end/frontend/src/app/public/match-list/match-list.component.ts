@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatchService, Match } from '../../services/match.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-match-list',
@@ -12,7 +13,10 @@ import { MatchService, Match } from '../../services/match.service';
 export class MatchListComponent implements OnInit {
   matches: Match[] = [];
 
-  constructor(private matchService: MatchService) {}
+  constructor(
+    private matchService: MatchService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.matchService.getAll().subscribe({
@@ -23,5 +27,13 @@ export class MatchListComponent implements OnInit {
         console.error('Erreur lors du chargement des matchs', err);
       },
     });
+  }
+
+  ajouterMatch() {
+    this.router.navigate(['/admin/matchs/new']);
+  }
+
+  modifierMatch(id: number) {
+    this.router.navigate(['/admin/matchs/edit', id]);
   }
 }
