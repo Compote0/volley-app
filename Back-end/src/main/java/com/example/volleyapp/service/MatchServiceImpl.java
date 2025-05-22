@@ -42,9 +42,12 @@ public class MatchServiceImpl implements MatchService {
             match.setLieu(matchDetails.getLieu());
             match.setScoreA(matchDetails.getScoreA());
             match.setScoreB(matchDetails.getScoreB());
+            match.setStatut(matchDetails.getStatut());
+            match.setImagePath(matchDetails.getImagePath());
             return matchRepository.save(match);
         });
     }
+
 
     @Override
     public void deleteMatch(Long id) {
