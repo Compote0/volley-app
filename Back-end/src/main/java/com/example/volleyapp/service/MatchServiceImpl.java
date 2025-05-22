@@ -5,7 +5,11 @@ import com.example.volleyapp.model.StatutMatch;
 import com.example.volleyapp.repository.MatchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,12 +30,52 @@ public class MatchServiceImpl implements MatchService {
     }
 
     @Override
-    public Match createMatch(Match match) {
-        if (match.getStatut() == null) {
+    public Match createMatch(
+            String equipeA,
+            String equipeB,
+            String dateHeure,
+            String lieu,
+            int scoreA,
+            int scoreB,
+            String statut,
+            MultipartFile image
+    ) {
+        Match match = new Match();
+        match.setEquipeA(equipeA);
+        match.setEquipeB(equipeB);
+        match.setLieu(lieu);
+        match.setScoreA(scoreA);
+        match.setScoreB(scoreB);
+
+        // parse date string to LocalDateTime
+        match.setDateHeure(LocalDateTime.parse(dateHeure));
+
+        // set statut
+        try {
+            match.setStatut(StatutMatch.valueOf(statut));
+        } catch (IllegalArgumentException e) {
             match.setStatut(StatutMatch.PLANIFIE);
         }
+
+        if (image != null && !image.isEmpty()) {
+            try {
+                String fileName = System.currentTimeMillis() + "_" + image.getOriginalFilename();
+                String uploadDir = "uploads/images/";
+                File uploadPath = new File(uploadDir);
+                if (!uploadPath.exists()) uploadPath.mkdirs();
+
+                File dest = new File(uploadDir + fileName);
+                image.transferTo(dest);
+
+                match.setImagePath("/" + uploadDir + fileName);
+            } catch (IOException e) {
+                throw new RuntimeException("Erreur lors de l'enregistrement de l'image", e);
+            }
+        }
+
         return matchRepository.save(match);
     }
+
 
     @Override
     public Optional<Match> updateMatch(Long id, Match matchDetails) {
