@@ -1,1 +1,7 @@
-<p>match-list works!</p>
+<h2>Liste des matchs</h2>
+<ul>
+  <li *ngFor="let match of matchs" (click)="goToDetails(match.id)">
+    {{ match.equipeA }} vs {{ match.equipeB }} le
+    {{ match.dateHeure | date : "short" }}
+  </li>
+</ul>

@@ -1,1 +1,7 @@
-<p>match-detail works!</p>
+<div *ngIf="match">
+  <h2>Détails du match</h2>
+  <p>{{ match.equipeA }} vs {{ match.equipeB }}</p>
+  <p>Date : {{ match.dateHeure | date : "full" }}</p>
+  <p>Lieu : {{ match.lieu }}</p>
+  <p>Score : {{ match.scoreA }} - {{ match.scoreB }}</p>
+</div>
