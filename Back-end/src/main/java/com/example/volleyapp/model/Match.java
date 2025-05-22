@@ -20,4 +20,8 @@ public class Match {
     private int scoreB;
 
     private String imagePath;
+
+    @Enumerated(EnumType.STRING)
+    private StatutMatch statut;
+
 }

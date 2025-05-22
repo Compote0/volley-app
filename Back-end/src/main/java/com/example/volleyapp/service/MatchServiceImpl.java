@@ -1,6 +1,7 @@
 package com.example.volleyapp.service;
 
 import com.example.volleyapp.model.Match;
+import com.example.volleyapp.model.StatutMatch;
 import com.example.volleyapp.repository.MatchRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,9 @@ public class MatchServiceImpl implements MatchService {
 
     @Override
     public Match createMatch(Match match) {
+        if (match.getStatut() == null) {
+            match.setStatut(StatutMatch.PLANIFIE);
+        }
         return matchRepository.save(match);
     }
 
