@@ -10,6 +10,8 @@ export interface Match {
   lieu: string;
   scoreA: number;
   scoreB: number;
+  statut: string;
+  imageUrl?: string;
 }
 
 @Injectable({
@@ -27,12 +29,8 @@ export class MatchService {
   getById(id: number): Observable<Match> {
     return this.http.get<Match>(`${this.apiUrl}/${id}`);
   }
-  create(match: Match): Observable<Match> {
-  return this.http.post<Match>(this.apiUrl, match);
-}
-createWithImage(data: FormData): Observable<any> {
-  return this.http.post(`${this.apiUrl}`, data);
-}
 
-
+  create(match: FormData): Observable<any> {
+    return this.http.post(this.apiUrl, match);
+  }
 }

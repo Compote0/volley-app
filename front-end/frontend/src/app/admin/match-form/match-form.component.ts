@@ -8,13 +8,13 @@ import { HttpClientModule } from '@angular/common/http';
 @Component({
   selector: 'app-match-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, HttpClientModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './match-form.component.html',
   styleUrls: ['./match-form.component.css']
 })
 export class MatchFormComponent {
   matchForm: FormGroup;
-  selectedImage: File | null = null;
+  selectedFile: File | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -29,33 +29,33 @@ export class MatchFormComponent {
       scoreA: [0, [Validators.required, Validators.min(0)]],
       scoreB: [0, [Validators.required, Validators.min(0)]],
       statut: ['EN_COURS', Validators.required],
-      image: [null]
     });
   }
 
   onFileChange(event: any): void {
     const file = event.target.files[0];
     if (file) {
-      this.selectedImage = file;
+      this.selectedFile = file;
     }
   }
 
   onSubmit(): void {
     if (this.matchForm.valid) {
       const formData = new FormData();
-      Object.entries(this.matchForm.value).forEach(([key, value]) => {
-        if (value instanceof Blob) {
-          formData.append(key, value);
-        } else if (value !== null && value !== undefined) {
-          formData.append(key, value.toString());
-        }
-      });
+      const formValue = this.matchForm.value;
 
-      if (this.selectedImage) {
-        formData.append('image', this.selectedImage);
+      formData.append('equipeA', formValue.equipeA);
+      formData.append('equipeB', formValue.equipeB);
+      formData.append('dateHeure', formValue.dateHeure);
+      formData.append('lieu', formValue.lieu);
+      formData.append('scoreA', formValue.scoreA.toString());
+      formData.append('scoreB', formValue.scoreB.toString());
+      formData.append('statut', formValue.statut);
+      if (this.selectedFile) {
+        formData.append('image', this.selectedFile);
       }
 
-      this.matchService.createWithImage(formData).subscribe({
+      this.matchService.create(formData).subscribe({
         next: () => {
           alert('Match enregistré avec succès !');
           this.router.navigate(['/matchs']);

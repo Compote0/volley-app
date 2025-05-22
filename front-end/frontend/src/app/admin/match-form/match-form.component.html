@@ -1,3 +1,5 @@
+<div class="animated-background"></div>
+
 <div class="form-container">
   <h2>Créer un match</h2>
   <form [formGroup]="matchForm" (ngSubmit)="onSubmit()">
@@ -39,10 +41,11 @@
       </select>
     </div>
 
-    <div class="form-group">
-      <label>Image</label>
-      <input type="file" (change)="onFileChange($event)" />
-    </div>
+    <div class="form-group custom-file">
+  <label for="fileUpload">Image</label>
+  <input id="fileUpload" type="file" (change)="onFileChange($event)" />
+</div>
+
 
     <button type="submit"><span>Enregistrer</span></button>
   </form>
