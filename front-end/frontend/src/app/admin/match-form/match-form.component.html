@@ -1,38 +1,49 @@
-<div class="animated-background"></div>
 <div class="form-container">
-  <h2>Ajouter un match</h2>
-
+  <h2>Créer un match</h2>
   <form [formGroup]="matchForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
-      <label for="equipeA">Équipe A</label>
-      <input id="equipeA" type="text" formControlName="equipeA" />
+      <label>Équipe A</label>
+      <input type="text" formControlName="equipeA" />
     </div>
 
     <div class="form-group">
-      <label for="equipeB">Équipe B</label>
-      <input id="equipeB" type="text" formControlName="equipeB" />
+      <label>Équipe B</label>
+      <input type="text" formControlName="equipeB" />
     </div>
 
     <div class="form-group">
-      <label for="dateHeure">Date et Heure</label>
-      <input id="dateHeure" type="datetime-local" formControlName="dateHeure" />
+      <label>Date et Heure</label>
+      <input type="datetime-local" formControlName="dateHeure" />
     </div>
 
     <div class="form-group">
-      <label for="lieu">Lieu</label>
-      <input id="lieu" type="text" formControlName="lieu" />
+      <label>Lieu</label>
+      <input type="text" formControlName="lieu" />
     </div>
 
     <div class="form-group">
-      <label for="scoreA">Score Équipe A</label>
-      <input id="scoreA" type="number" formControlName="scoreA" />
+      <label>Score Équipe A</label>
+      <input type="number" formControlName="scoreA" />
     </div>
 
     <div class="form-group">
-      <label for="scoreB">Score Équipe B</label>
-      <input id="scoreB" type="number" formControlName="scoreB" />
+      <label>Score Équipe B</label>
+      <input type="number" formControlName="scoreB" />
     </div>
 
-    <button type="submit"><span>Créer le match</span></button>
+    <div class="form-group">
+      <label>Statut</label>
+      <select formControlName="statut">
+        <option value="EN_COURS">En cours</option>
+        <option value="TERMINE">Terminé</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Image</label>
+      <input type="file" (change)="onFileChange($event)" />
+    </div>
+
+    <button type="submit"><span>Enregistrer</span></button>
   </form>
 </div>

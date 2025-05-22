@@ -30,5 +30,9 @@ export class MatchService {
   create(match: Match): Observable<Match> {
   return this.http.post<Match>(this.apiUrl, match);
 }
+createWithImage(data: FormData): Observable<any> {
+  return this.http.post(`${this.apiUrl}`, data);
+}
+
 
 }
