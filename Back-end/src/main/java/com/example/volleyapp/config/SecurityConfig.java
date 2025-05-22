@@ -49,7 +49,10 @@ public class SecurityConfig {
                 .anyRequest().permitAll()
         );
 
-        http.httpBasic(httpBasic -> {});
+        http.formLogin(form -> form
+                .loginProcessingUrl("/login")
+                .permitAll()
+        );
 
         return http.build();
     }
