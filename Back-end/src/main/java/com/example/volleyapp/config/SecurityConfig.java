@@ -6,6 +6,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -27,12 +29,27 @@ public class SecurityConfig {
                         .requestMatchers(new AntPathRequestMatcher("/api/secure/**")).authenticated()
                         .anyRequest().permitAll()
                 )
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                )
                 .formLogin(form -> form
                         .loginProcessingUrl("/login")
                         .usernameParameter("username")
                         .passwordParameter("password")
                         .successHandler((request, response, authentication) -> {
-                            response.setStatus(HttpServletResponse.SC_OK); // 200 OK
+                            response.setContentType("application/json");
+                            response.setCharacterEncoding("UTF-8");
+
+                            String username = authentication.getName();
+                            String role = authentication.getAuthorities().stream()
+                                    .findFirst()
+                                    .map(GrantedAuthority::getAuthority) // Ex: "ROLE_ADMIN"
+                                    .orElse("ROLE_USER");
+
+                            // Pas de nettoyage, on l’envoie tel quel
+                            String json = String.format("{\"username\":\"%s\", \"role\":\"%s\"}", username, role);
+                            response.getWriter().write(json);
+                            response.getWriter().flush();
                         })
                         .failureHandler((request, response, exception) -> {
                             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Login failed");

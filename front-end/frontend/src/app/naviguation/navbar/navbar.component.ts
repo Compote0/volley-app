@@ -13,7 +13,7 @@ import { PLATFORM_ID } from '@angular/core';
 export class NavbarComponent implements OnInit {
   menuOpen = false;
   username: string | null = null;
-  role: 'user' | 'admin' | null = null;
+  role: string | null = null;
 
   private platformId = inject(PLATFORM_ID);
 
@@ -35,12 +35,12 @@ export class NavbarComponent implements OnInit {
   }
 
   isAdmin(): boolean {
-    return this.role === 'admin';
-  }
+  return this.role === 'ROLE_ADMIN';
+}
 
-  isUser(): boolean {
-    return this.role === 'user';
-  }
+isUser(): boolean {
+  return this.role === 'ROLE_USER';
+}
 
   toggleMenu() {
     this.menuOpen = !this.menuOpen;

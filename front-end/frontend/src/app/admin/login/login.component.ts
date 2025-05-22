@@ -37,14 +37,24 @@ export class LoginComponent {
     const { username, password } = this.loginForm.value;
 
     this.authService.login(username, password).subscribe({
-      next: () => {
+      next: (response) => {
+        console.log('Réponse backend :', response); // OK ici
+
+        const user = {
+          username: response.username,
+          role: response.role
+        };
+
         localStorage.setItem('loggedIn', 'true');
+        localStorage.setItem('user', JSON.stringify(user)); // 🟢 ici on stringify bien
+
         this.loginFailed = false;
         this.router.navigate(['/matchs']);
       },
       error: () => {
         this.loginFailed = true;
-      },
+      }
     });
   }
+
 }

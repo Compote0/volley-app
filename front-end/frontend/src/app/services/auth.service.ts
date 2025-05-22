@@ -8,19 +8,22 @@ import { Observable } from 'rxjs';
 export class AuthService {
   constructor(private http: HttpClient) {}
 
-  login(username: string, password: string): Observable<any> {
-    const body = new URLSearchParams();
-    body.set('username', username);
-    body.set('password', password);
+  login(username: string, password: string) {
+  const body = new URLSearchParams();
+  body.set('username', username);
+  body.set('password', password);
 
-    return this.http.post('http://localhost:8080/login', body.toString(), {
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
+  return this.http.post<any>(
+    'http://localhost:8080/login',
+    body.toString(),
+    {
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       withCredentials: true,
-      responseType: 'text',
-    });
-  }
+      responseType: 'json' as const
+    }
+  );
+}
+
 
   logout() {
     localStorage.removeItem('loggedIn');
