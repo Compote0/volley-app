@@ -1,26 +1,93 @@
-.match-list-container {
-  padding: 4rem;
-  color: white;
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(-45deg, #00ffff, #6a00ff, #ff00ff, #ff0077, #00ffff);
+  background-size: 300% 300%;
+  animation: gradientFlow 6s linear infinite;
+  filter: blur(80px);
+  opacity: 0.5;
 }
 
-h2 {
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 50% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  75% {
+    background-position: 50% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+.match-list-container {
+  max-width: 1200px;
+  margin: 5rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+}
+
+.match-list-container h2 {
   font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
   background: linear-gradient(to right, #00ffff, #ff00ff);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 2rem;
+}
+
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
 }
 
 .match-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: #111111dd;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 1.5rem;
-  border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
-  margin-bottom: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.1);
   transition: transform 0.3s ease;
 }
 
 .match-card:hover {
-  transform: scale(1.02);
-  box-shadow: 0 6px 20px rgba(255, 0, 255, 0.4);
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+}
+
+.match-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.match-card p {
+  color: #ccc;
+  margin: 0.5rem 0;
+}
+
+.match-card .score {
+  font-weight: bold;
+  color: #00ffff;
+}
+
+.vs {
+  color: #ff00ff;
+  font-weight: bold;
 }
