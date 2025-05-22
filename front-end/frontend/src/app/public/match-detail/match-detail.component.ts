@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './match-detail.component.html',
   styleUrls: ['./match-detail.component.css'],
 })
-export class MatchDetailsComponent implements OnInit {
+export class MatchDetailComponent implements OnInit {
   match?: Match;
 
   constructor(
