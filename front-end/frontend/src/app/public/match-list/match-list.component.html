@@ -1,7 +1,13 @@
-<h2>Liste des matchs</h2>
-<ul>
-  <li *ngFor="let match of matchs" (click)="goToDetails(match.id)">
-    {{ match.equipeA }} vs {{ match.equipeB }} le
-    {{ match.dateHeure | date : "short" }}
-  </li>
-</ul>
+<div class="match-list-container">
+  <h2>Liste des matchs</h2>
+  <div *ngIf="matches.length > 0; else noMatches">
+    <div class="match-card" *ngFor="let match of matches">
+      <h3>{{ match.nom }}</h3>
+      <p><strong>Date :</strong> {{ match.date }}</p>
+      <p><strong>Lieu :</strong> {{ match.lieu }}</p>
+    </div>
+  </div>
+  <ng-template #noMatches>
+    <p>Aucun match trouvé.</p>
+  </ng-template>
+</div>

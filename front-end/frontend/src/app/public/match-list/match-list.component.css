@@ -1,0 +1,26 @@
+.match-list-container {
+  padding: 4rem;
+  color: white;
+}
+
+h2 {
+  font-size: 2rem;
+  background: linear-gradient(to right, #00ffff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+}
+
+.match-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 255, 255, 0.2);
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.match-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(255, 0, 255, 0.4);
+}

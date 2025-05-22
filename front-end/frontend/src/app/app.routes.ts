@@ -10,9 +10,11 @@ export const routes: Routes = [
   { path: '', redirectTo: 'matchs', pathMatch: 'full' },
   { path: 'matchs', component: MatchListComponent },
   { path: 'matchs/:id', component: MatchDetailComponent },
+  { path: 'admin/matchs/new', component: MatchFormComponent }, // ✅ Ajout ici
   { path: 'admin/matchs/edit/:id', component: MatchFormComponent },
   { path: 'login', component: LoginComponent },
 ];
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

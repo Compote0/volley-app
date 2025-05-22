@@ -1,27 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import { MatchService, Match } from '../../services/match.service';
-import { Router, RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-match-list',
   standalone: true,
-  imports: [CommonModule, RouterModule],
   templateUrl: './match-list.component.html',
   styleUrls: ['./match-list.component.css'],
+  imports: [],
 })
 export class MatchListComponent implements OnInit {
-  matchs: Match[] = [];
+  matches: any[] = [];
 
-  constructor(private matchService: MatchService, private router: Router) {}
+  constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
-    this.matchService.getAll().subscribe((data) => {
-      this.matchs = data;
-    });
+    this.loadMatches();
   }
 
-  goToDetails(id: number): void {
-    this.router.navigate(['/matchs', id]);
+  loadMatches(): void {
+    this.http.get<any[]>('http://localhost:8080/api/matches')
+      .subscribe(data => {
+        this.matches = data;
+      }, error => {
+        console.error('Erreur lors du chargement des matchs', error);
+      });
   }
 }

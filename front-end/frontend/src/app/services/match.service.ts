@@ -27,4 +27,8 @@ export class MatchService {
   getById(id: number): Observable<Match> {
     return this.http.get<Match>(`${this.apiUrl}/${id}`);
   }
+  create(match: Match): Observable<Match> {
+  return this.http.post<Match>(this.apiUrl, match);
+}
+
 }
