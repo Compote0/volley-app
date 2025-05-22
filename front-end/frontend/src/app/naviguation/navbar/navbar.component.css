@@ -10,13 +10,26 @@
 }
 
 .logo {
-  font-size: 1.5rem;
-  color: cyan;
+  font-size: 1.8rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
 }
 
-.logo span {
-  color: magenta;
+.fade-cyan {
+  background: linear-gradient(to right, #00ffff, #00ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
+
+.fade-magenta {
+  background: linear-gradient(to right, #ff00ff, #cc00cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 
 .nav-links {
   display: flex;
