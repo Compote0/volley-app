@@ -41,14 +41,15 @@
   backdrop-filter: blur(6px);
 }
 
-.match-list-container h2 {
-  font-size: 2rem;
+.match-list-container {
+  max-width: 400px;
+  margin: 8rem auto 5rem auto;
+  padding: 1rem;
   text-align: center;
-  margin-bottom: 2rem;
-  background: linear-gradient(to right, #00ffff, #ff00ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
 }
 
 .match-grid {
