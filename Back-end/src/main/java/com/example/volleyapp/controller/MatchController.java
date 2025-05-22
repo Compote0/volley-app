@@ -1,6 +1,7 @@
 package com.example.volleyapp.controller;
 
 import com.example.volleyapp.model.Match;
+import com.example.volleyapp.model.StatutMatch;
 import com.example.volleyapp.service.MatchService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -89,5 +90,8 @@ public class MatchController {
         }
     }
 
-
+    @GetMapping("/statuts")
+    public StatutMatch[] getAllStatuts() {
+        return StatutMatch.values();
+    }
 }
