@@ -13,6 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.boot.CommandLineRunner;
 
 @Configuration
 public class SecurityConfig {
@@ -48,18 +49,21 @@ public class SecurityConfig {
                 .anyRequest().permitAll()
         );
 
-        http.httpBasic();
+        http.httpBasic(httpBasic -> {});
 
         return http.build();
     }
 
+
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
         return authConfig.getAuthenticationManager();
     }
+
 }
