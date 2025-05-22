@@ -2,6 +2,10 @@
   <div class="logo">
   <span class="fade-cyan">Volley</span><span class="fade-magenta">App</span>
 </div>
+<div class="username" *ngIf="username">
+  Connecté en tant que <strong>{{ username }}</strong>
+</div>
+
 
 
   <button class="burger" (click)="toggleMenu()">

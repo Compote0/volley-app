@@ -57,6 +57,25 @@
   background: white;
   display: block;
 }
+.user-info {
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ccc;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.3rem 1rem;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 8px rgba(255, 0, 255, 0.1);
+}
+
+.user-info .highlight {
+  background: linear-gradient(to right, #00ffff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
 
 @media (max-width: 768px) {
   .burger {
