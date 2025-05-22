@@ -30,5 +30,16 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () =>
       import('./admin/login/login.component').then(m => m.LoginComponent)
-  }
+  },
+  {
+    path: 'matchs-termines',
+    loadComponent: () =>
+      import('./public/matchs-termines/matchs-termines.component').then(m => m.MatchsTerminesComponent)
+  },
+  {
+    path: 'matchs-en-direct',
+    loadComponent: () =>
+      import('./public/matchs-en-direct/matchs-en-direct.component').then(m => m.MatchsEnDirectComponent)
+  },
+  
 ];
