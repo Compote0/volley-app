@@ -1,12 +1,10 @@
 package com.example.volleyapp.service;
 
-
-
 import com.example.volleyapp.model.Utilisateur;
+import com.example.volleyapp.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.stereotype.Service;
-import com.example.volleyapp.repository.UserRepository;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -17,12 +15,12 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         Utilisateur user = repository.findByUsername(username)
-                .orElseThrow();
+                .orElseThrow(() -> new UsernameNotFoundException("Utilisateur non trouvé : " + username));
 
-        return org.springframework.security.core.userdetails.User
-                .withUsername(user.getUsername())
+        return User.builder()
+                .username(user.getUsername())
                 .password(user.getPassword())
-                .roles(user.getRole())
+                .roles(user.getRole()) // Assure-toi que c’est bien "USER", "ADMIN", etc.
                 .build();
     }
 }
