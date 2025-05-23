@@ -1,7 +1,5 @@
-<!-- Fond animé -->
 <div class="animated-background"></div>
 
-<!-- Formulaire de création de match -->
 <div class="form-container">
   <h2>Créer un match</h2>
   <form [formGroup]="matchForm" (ngSubmit)="onSubmit()">
@@ -19,6 +17,21 @@
     <div class="form-group">
       <label for="dateHeure">Date et heure</label>
       <input id="dateHeure" formControlName="dateHeure" type="datetime-local" />
+    </div>
+
+    <div class="form-group">
+      <label for="lieu">Lieu</label>
+      <input id="lieu" formControlName="lieu" type="text" />
+    </div>
+
+    <div class="form-group">
+      <label for="scoreA">Score A</label>
+      <input id="scoreA" formControlName="scoreA" type="number" />
+    </div>
+
+    <div class="form-group">
+      <label for="scoreB">Score B</label>
+      <input id="scoreB" formControlName="scoreB" type="number" />
     </div>
 
     <div class="form-group">

@@ -1,4 +1,3 @@
-/* ---------------------- Fond animé ---------------------- */
 .animated-background {
   position: fixed;
   top: 0;
@@ -69,7 +68,6 @@ input[type="file"] {
   cursor: pointer;
 }
 
-/* ---------------------- Style champ fichier customisé ---------------------- */
 .custom-file input[type="file"] {
   color: #fff;
   padding: 0.6rem;
@@ -95,7 +93,6 @@ input[type="file"] {
   background-color: #ff00cc;
 }
 
-/* ---------------------- Bouton animé ---------------------- */
 button {
   position: relative;
   display: inline-block;
@@ -136,7 +133,6 @@ button:hover::before {
   left: 0;
 }
 
-/* ---------------------- Responsive ---------------------- */
 @media (max-width: 768px) {
   .form-container {
     margin: 4rem 1rem;

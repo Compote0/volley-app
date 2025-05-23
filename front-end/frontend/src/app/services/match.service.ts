@@ -2,34 +2,31 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-export interface Match {
-  id: number;
-  equipeA: string;
-  equipeB: string;
-  dateHeure: string;
-  lieu: string;
-  scoreA: number;
-  scoreB: number;
-}
-
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class MatchService {
-  private apiUrl = 'http://localhost:8080/api/matches';
+  private apiUrl = 'http://localhost:8080/api/matchs';
 
   constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Match[]> {
-    return this.http.get<Match[]>(this.apiUrl);
+  createWithImage(formData: FormData): Observable<any> {
+    return this.http.post(`${this.apiUrl}/addWithImage`, formData);
   }
 
-  getById(id: number): Observable<Match> {
-    return this.http.get<Match>(`${this.apiUrl}/${id}`);
+  getAll(): Observable<any> {
+    return this.http.get(`${this.apiUrl}/all`);
   }
-create(match: FormData): Observable<Match> {
-  return this.http.post<Match>(this.apiUrl, match);
-}
 
+  getById(id: number): Observable<any> {
+    return this.http.get(`${this.apiUrl}/${id}`);
+  }
 
+  delete(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
+
+  update(id: number, match: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}/${id}`, match);
+  }
 }

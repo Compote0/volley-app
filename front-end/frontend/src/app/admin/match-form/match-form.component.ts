@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { FormBuilder, Validators, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { MatchService } from '../../services/match.service';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { HttpClientModule } from '@angular/common/http';
+import { MatchService } from '../../services/match.service';
 
 @Component({
   selector: 'app-match-form',
@@ -29,6 +28,7 @@ export class MatchFormComponent {
       scoreA: [0, [Validators.required, Validators.min(0)]],
       scoreB: [0, [Validators.required, Validators.min(0)]],
       statut: ['EN_COURS', Validators.required],
+      image: [null]
     });
   }
 
@@ -51,17 +51,19 @@ export class MatchFormComponent {
       formData.append('scoreA', formValue.scoreA.toString());
       formData.append('scoreB', formValue.scoreB.toString());
       formData.append('statut', formValue.statut);
+
       if (this.selectedFile) {
         formData.append('image', this.selectedFile);
       }
 
-      this.matchService.create(formData).subscribe({
+      this.matchService.createWithImage(formData).subscribe({
         next: () => {
           alert('Match enregistré avec succès !');
           this.router.navigate(['/matchs']);
         },
-        error: () => {
-          alert('Erreur lors de l’enregistrement.');
+        error: (err) => {
+          console.error('Erreur lors de l’enregistrement :', err);
+          alert('Une erreur est survenue.');
         }
       });
     }
