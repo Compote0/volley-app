@@ -38,7 +38,7 @@ export class LoginComponent {
 
     this.authService.login(username, password).subscribe({
       next: (response) => {
-        console.log('Réponse backend :', response); // OK ici
+        console.log('Réponse backend :', response);
 
         const user = {
           username: response.username,

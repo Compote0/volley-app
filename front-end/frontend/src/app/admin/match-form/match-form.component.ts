@@ -79,13 +79,12 @@ export class MatchFormComponent implements OnInit {
       const formValue = this.matchForm.value;
 
       if (this.isEditing && this.matchId) {
-        // Exclure la propriété 'image' avant update, car update attend un objet JSON, pas multipart
         const { image, ...rest } = formValue;
 
         const updatedMatch: Match = {
           ...rest,
           id: +this.matchId,
-          imagePath: null, // ou tu peux garder la valeur précédente si tu veux
+          imagePath: null,
         };
 
         this.matchService.update(+this.matchId, updatedMatch).subscribe({

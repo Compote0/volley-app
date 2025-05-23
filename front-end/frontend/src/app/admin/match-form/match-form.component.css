@@ -19,7 +19,7 @@
   opacity: 0.5;
 }
 
-/* ---------------------- Conteneur Formulaire ---------------------- */
+
 .form-container {
   max-width: 600px;
   margin: 13rem auto 5rem auto;
@@ -30,7 +30,6 @@
   backdrop-filter: blur(8px);
 }
 
-/* ---------------------- Titre ---------------------- */
 h2 {
   font-size: 2rem;
   margin-bottom: 1.5rem;
@@ -38,7 +37,6 @@ h2 {
   color: white;
 }
 
-/* ---------------------- Groupes de champs ---------------------- */
 .form-group {
   margin-bottom: 1.25rem;
 }
