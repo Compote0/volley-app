@@ -8,6 +8,7 @@ import java.util.Optional;
 
 public interface MatchService {
     List<Match> getAllMatches();
+    List<Match> getRecentMatches();
     Optional<Match> getMatchById(Long id);
     Match createMatch(
             String equipeA,

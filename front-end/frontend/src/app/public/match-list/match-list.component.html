@@ -2,9 +2,22 @@
 
 <div class="match-list-container">
   <div class="header-row">
-    <h2>Liste des matchs</h2>
+  <h2>Liste des matchs</h2>
+
+  <div>
+    <!-- match-list.component.html -->
+<div class="filter-bar">
+  <label for="filtre">Filtrer :</label>
+  <select [(ngModel)]="filtreSelectionne" (change)="onFiltreChange()">
+    <option value="TOUS">Tous les matchs</option>
+    <option value="RECENTS">Matchs des 7 derniers jours</option>
+  </select>
+</div>
+
     <button class="add-button" (click)="ajouterMatch()">➕ Ajouter un match</button>
   </div>
+</div>
+
 
   <div *ngIf="matches.length === 0" class="no-match-message">
     Aucun match disponible pour le moment.

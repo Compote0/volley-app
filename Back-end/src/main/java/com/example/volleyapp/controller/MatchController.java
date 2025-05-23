@@ -63,15 +63,11 @@ public class MatchController {
         return ResponseEntity.noContent().build();
     }
 
-    // get most recent matches first
     @GetMapping("/recents")
     public List<Match> getRecentMatches() {
-        LocalDateTime oneWeekAgo = LocalDateTime.now().minusDays(7);
-        return matchService.getAllMatches().stream()
-                .filter(m -> m.getDateHeure().isAfter(oneWeekAgo))
-                .sorted((m1, m2) -> m2.getDateHeure().compareTo(m1.getDateHeure()))
-                .toList();
+        return matchService.getRecentMatches();
     }
+
 
 
 

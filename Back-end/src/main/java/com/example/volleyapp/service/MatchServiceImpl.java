@@ -81,6 +81,12 @@ public class MatchServiceImpl implements MatchService {
         return savedMatch;
     }
 
+    public List<Match> getRecentMatches() {
+        LocalDateTime oneWeekAgo = LocalDateTime.now().minusDays(7);
+        return matchRepository.findByDateHeureAfterOrderByDateHeureDesc(oneWeekAgo);
+    }
+
+
     @Override
     public Optional<Match> updateMatch(Long id, Match matchDetails) {
         return matchRepository.findById(id).map(match -> {

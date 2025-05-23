@@ -38,6 +38,10 @@ export class MatchService {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
+  getRecents(): Observable<Match[]> {
+  return this.http.get<Match[]>('http://localhost:8080/api/matches/recents');
+}
+
   update(id: number, match: Match): Observable<Match> {
     return this.http.put<Match>(`${this.apiUrl}/${id}`, match);
   }
