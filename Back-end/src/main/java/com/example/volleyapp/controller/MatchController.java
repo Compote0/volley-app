@@ -70,8 +70,6 @@ public class MatchController {
 
 
 
-
-
     @GetMapping("/statuts")
     public StatutMatch[] getAllStatuts() {
         return StatutMatch.values();

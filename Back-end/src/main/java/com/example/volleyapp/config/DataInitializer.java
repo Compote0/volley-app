@@ -19,7 +19,7 @@ public class DataInitializer {
                 admin.setPassword(encoder.encode("admin"));
                 admin.setRole("ADMIN");
                 repo.save(admin);
-                System.out.println("Utilisateur admin créé : admin / admin");
+                System.out.println("admin créé : admin / admin");
             }
 
             if (repo.findByUsername("user").isEmpty()) {
@@ -28,7 +28,7 @@ public class DataInitializer {
                 user.setPassword(encoder.encode("user"));
                 user.setRole("USER");
                 repo.save(user);
-                System.out.println("Utilisateur USER créé : user / user");
+                System.out.println("USER créé : user / user");
             }
 
             if (repo.findByUsername("apiuser").isEmpty()) {
@@ -37,7 +37,7 @@ public class DataInitializer {
                 apiUser.setPassword(encoder.encode("secret"));
                 apiUser.setRole("API");
                 repo.save(apiUser);
-                System.out.println("Utilisateur API créé : apiuser / secret");
+                System.out.println("API user créé : apiuser / secret");
             }
         };
     }
