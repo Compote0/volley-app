@@ -32,6 +32,21 @@ export class MatchListComponent implements OnInit {
   ajouterMatch() {
     this.router.navigate(['/admin/matchs/new']);
   }
+  
+  supprimerMatch(id: number) {
+  if (confirm('Voulez-vous vraiment supprimer ce match ?')) {
+    this.matchService.delete(id).subscribe({
+      next: () => {
+        this.matches = this.matches.filter(m => m.id !== id);
+      },
+      error: (err) => {
+        console.error('Erreur lors de la suppression du match', err);
+        alert('Erreur lors de la suppression.');
+      }
+    });
+  }
+}
+
 
   modifierMatch(id: number) {
     this.router.navigate(['/admin/matchs/edit', id]);

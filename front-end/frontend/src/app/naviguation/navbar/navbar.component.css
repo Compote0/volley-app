@@ -14,6 +14,8 @@
   font-weight: bold;
   display: flex;
   align-items: center;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .fade-cyan {
@@ -39,7 +41,9 @@
 .nav-links li a {
   color: white;
   text-decoration: none;
+  cursor: pointer;
 }
+
 
 .burger {
   display: none;
