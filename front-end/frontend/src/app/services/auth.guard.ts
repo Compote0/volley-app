@@ -1,33 +1,37 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { CanActivate, Router, ActivatedRouteSnapshot } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthGuard implements CanActivate {
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   canActivate(route: ActivatedRouteSnapshot): boolean {
-  const loggedIn = localStorage.getItem('loggedIn') === 'true';
-  const userData = localStorage.getItem('user');
-  const requiredRole = route.data['role'];
-
-  if (loggedIn && userData) {
-    const user = JSON.parse(userData);
-
-    // ✅ l'utilisateur a le bon rôle
-    if (!requiredRole || user.role === requiredRole) {
-      return true;
+    if (!isPlatformBrowser(this.platformId)) {
+      return false;
     }
 
-    // ⚠️ l'utilisateur est connecté mais pas autorisé à cette route
-    this.router.navigate(['/matchs-en-direct']);
+    const loggedIn = localStorage.getItem('loggedIn') === 'true';
+    const userData = localStorage.getItem('user');
+    const requiredRole = route.data['role'];
+
+    if (loggedIn && userData) {
+      const user = JSON.parse(userData);
+
+      if (!requiredRole || user.role === requiredRole) {
+        return true;
+      }
+
+      this.router.navigate(['/matchs-en-direct']);
+      return false;
+    }
+
+    this.router.navigate(['/login']);
     return false;
   }
-
-  // ❌ utilisateur non connecté
-  this.router.navigate(['/login']);
-  return false;
-}
-
 }

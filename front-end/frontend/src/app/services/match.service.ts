@@ -22,26 +22,23 @@ export class MatchService {
 
   constructor(private http: HttpClient) {}
 
-  createWithImage(formData: FormData): Observable<any> {
-    return this.http.post(`${this.apiUrl}/addWithImage`, formData);
+  create(matchData: FormData): Observable<Match> {
+    return this.http.post<Match>(this.apiUrl, matchData);
   }
 
-  getAll(): Observable<any> {
-    return this.http.get(`${this.apiUrl}`);
+  getAll(): Observable<Match[]> {
+    return this.http.get<Match[]>(this.apiUrl);
   }
 
-  getById(id: number): Observable<any> {
-    return this.http.get(`${this.apiUrl}/${id}`);
+  getById(id: number): Observable<Match> {
+    return this.http.get<Match>(`${this.apiUrl}/${id}`);
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/${id}`);
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
-  update(id: number, match: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}`, match);
-  }
-  create(match: FormData): Observable<Match> {
-    return this.http.post<Match>(this.apiUrl, match);
+  update(id: number, match: Match): Observable<Match> {
+    return this.http.put<Match>(`${this.apiUrl}/${id}`, match);
   }
 }

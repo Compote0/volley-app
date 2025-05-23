@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatchService, Match } from '../../services/match.service';
+import { MatchWebSocketService } from '../../services/match-websocket.service';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-match-list',
@@ -10,15 +12,44 @@ import { Router } from '@angular/router';
   templateUrl: './match-list.component.html',
   styleUrls: ['./match-list.component.css'],
 })
-export class MatchListComponent implements OnInit {
+export class MatchListComponent implements OnInit, OnDestroy {
   matches: Match[] = [];
+  private wsSubscription!: Subscription;
 
   constructor(
     private matchService: MatchService,
+    private matchWebSocketService: MatchWebSocketService,
     private router: Router
   ) {}
 
   ngOnInit(): void {
+    // Charger les matchs existants
+    this.loadMatches();
+
+    // Se connecter au WebSocket
+    this.matchWebSocketService.connect();
+
+    // S'abonner aux événements WebSocket
+    this.wsSubscription = this.matchWebSocketService.matchUpdates$.subscribe({
+      next: ({ event, data }) => {
+        switch (event) {
+          case 'match_created':
+            this.matches.unshift(data); // Ajout au début
+            break;
+          case 'match_updated':
+            this.matches = this.matches.map((m) =>
+              m.id === data.id ? data : m
+            );
+            break;
+          case 'match_deleted':
+            this.matches = this.matches.filter((m) => m.id !== data.id);
+            break;
+        }
+      },
+    });
+  }
+
+  loadMatches() {
     this.matchService.getAll().subscribe({
       next: (data) => {
         this.matches = data;
@@ -50,5 +81,10 @@ export class MatchListComponent implements OnInit {
 
   modifierMatch(id: number) {
     this.router.navigate(['/admin/matchs/edit', id]);
+  }
+
+  ngOnDestroy(): void {
+    this.wsSubscription?.unsubscribe();
+    this.matchWebSocketService.disconnect();
   }
 }

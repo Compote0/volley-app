@@ -1,23 +1,27 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatchService } from '../../services/match.service';
 import { ActivatedRoute } from '@angular/router';
-
 
 @Component({
   selector: 'app-match-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './match-form.component.html',
-  styleUrls: ['./match-form.component.css']
+  styleUrls: ['./match-form.component.css'],
 })
 export class MatchFormComponent implements OnInit {
   matchForm: FormGroup;
   selectedFile: File | null = null;
-   isEditing = false;
-   matchId: string | null = null; 
+  isEditing = false;
+  matchId: string | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -33,28 +37,34 @@ export class MatchFormComponent implements OnInit {
       scoreA: [0, [Validators.required, Validators.min(0)]],
       scoreB: [0, [Validators.required, Validators.min(0)]],
       statut: ['EN_COURS', Validators.required],
-      image: [null]
+      image: [null],
     });
   }
   ngOnInit(): void {
-  this.route.paramMap.subscribe(params => {
-    this.matchId = params.get('id');
-
-    if (this.matchId) {
-      this.isEditing = true;
-      this.matchService.getById(+this.matchId).subscribe({
-        next: (match) => {
-          this.matchForm.patchValue(match);
-        },
-        error: (err) => {
-          console.error('Erreur chargement match :', err);
-          alert("Erreur de chargement du match");
-        }
-      });
-    }
-  });
-}
-
+    this.route.paramMap.subscribe((params) => {
+      const id = params.get('id');
+      if (id) {
+        this.isEditing = true;
+        this.matchId = id;
+        this.matchService.getById(+id).subscribe({
+          next: (match) => {
+            this.matchForm.patchValue({
+              equipeA: match.equipeA,
+              equipeB: match.equipeB,
+              dateHeure: match.dateHeure,
+              lieu: match.lieu,
+              scoreA: match.scoreA,
+              scoreB: match.scoreB,
+              statut: match.statut,
+            });
+          },
+          error: (err) => {
+            console.error('Erreur chargement match :', err);
+          },
+        });
+      }
+    });
+  }
 
   onFileChange(event: any): void {
     const file = event.target.files[0];
@@ -65,31 +75,49 @@ export class MatchFormComponent implements OnInit {
 
   onSubmit(): void {
     if (this.matchForm.valid) {
-      const formData = new FormData();
       const formValue = this.matchForm.value;
 
-      formData.append('equipeA', formValue.equipeA);
-      formData.append('equipeB', formValue.equipeB);
-      formData.append('dateHeure', formValue.dateHeure);
-      formData.append('lieu', formValue.lieu);
-      formData.append('scoreA', formValue.scoreA.toString());
-      formData.append('scoreB', formValue.scoreB.toString());
-      formData.append('statut', formValue.statut);
+      if (this.isEditing && this.matchId) {
+        const updatedMatch = {
+          ...formValue,
+          id: +this.matchId,
+          imagePath: null,
+        };
 
-      if (this.selectedFile) {
-        formData.append('image', this.selectedFile);
-      }
-
-      this.matchService.createWithImage(formData).subscribe({
-        next: () => {
-          alert('Match enregistré avec succès !');
-          this.router.navigate(['/matchs']);
-        },
-        error: (err) => {
-          console.error('Erreur lors de l’enregistrement :', err);
-          alert('Une erreur est survenue.');
+        this.matchService.update(+this.matchId, updatedMatch).subscribe({
+          next: () => {
+            alert('Match mis à jour avec succès !');
+            this.router.navigate(['/matchs']);
+          },
+          error: (err) => {
+            console.error('Erreur lors de la mise à jour :', err);
+            alert('Une erreur est survenue.');
+          },
+        });
+      } else {
+        const formData = new FormData();
+        // Ajout en convertissant tout en string
+        for (const key in formValue) {
+          if (formValue.hasOwnProperty(key) && formValue[key] !== null) {
+            formData.append(key, formValue[key].toString());
+          }
         }
-      });
+        if (this.selectedFile) {
+          formData.append('image', this.selectedFile);
+        }
+
+        // APPEL corrigé ici
+        this.matchService.create(formData).subscribe({
+          next: () => {
+            alert('Match créé avec succès !');
+            this.router.navigate(['/matchs']);
+          },
+          error: (err) => {
+            console.error('Erreur création :', err);
+            alert('Une erreur est survenue.');
+          },
+        });
+      }
     }
   }
 }
