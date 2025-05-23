@@ -1,0 +1,68 @@
+.animated-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(
+    -45deg,
+    #00ffff,
+    #6a00ff,
+    #ff00ff,
+    #ff0077,
+    #00ffff
+  );
+  background-size: 300% 300%;
+  animation: gradientFlow 35s linear infinite;
+  filter: blur(80px);
+  opacity: 0.5;
+}
+
+.live-match-container {
+  max-width: 900px;
+  margin: 10rem auto 4rem;
+  padding: 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  color: white;
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.2);
+  text-align: center;
+}
+
+.live-match-container h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.live-match-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.live-match-item {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.teams {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.score {
+  color: #ff00ff;
+  margin: 0 0.5rem;
+}
+
+.datetime {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-top: 0.5rem;
+}

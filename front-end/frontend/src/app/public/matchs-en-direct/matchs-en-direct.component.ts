@@ -6,8 +6,10 @@ import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-matchs-en-direct',
-  templateUrl: './matchs-en-direct.component.html',
+  standalone: true,
   imports: [CommonModule],
+  templateUrl: './matchs-en-direct.component.html',
+  styleUrls: ['./matchs-en-direct.component.css']
 })
 export class MatchsEnDirectComponent implements OnInit, OnDestroy {
   matchs: Match[] = [];
@@ -20,7 +22,6 @@ export class MatchsEnDirectComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.loadMatches();
-
     this.matchWebSocketService.connect();
 
     this.wsSub = this.matchWebSocketService.matchUpdates$.subscribe((msg) => {
