@@ -16,7 +16,6 @@ import { FormsModule } from '@angular/forms';
 })
 export class MatchListComponent implements OnInit, OnDestroy {
   filtreSelectionne: string = 'TOUS';
-
   matches: Match[] = [];
   private wsSubscription!: Subscription;
 
@@ -28,18 +27,17 @@ export class MatchListComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadMatches();
-
     this.matchWebSocketService.connect();
 
     this.wsSubscription = this.matchWebSocketService.matchUpdates$.subscribe({
       next: ({ event, data }) => {
         switch (event) {
           case 'match_created':
-            this.matches.unshift(data);
+            this.matches.unshift(this.formatMatch(data));
             break;
           case 'match_updated':
             this.matches = this.matches.map((m) =>
-              m.id === data.id ? data : m
+              m.id === data.id ? this.formatMatch(data) : m
             );
             break;
           case 'match_deleted':
@@ -54,10 +52,23 @@ export class MatchListComponent implements OnInit, OnDestroy {
   this.matchService.getAll().subscribe({
     next: (data) => {
       console.log('[loadMatches] Données brutes reçues :', data);
-      this.matches = data.map((match) => ({
-        ...match,
-        dateHeure: new Date(match.dateHeure)  // Juste pour forcer l'objet Date si besoin
-      }));
+
+      this.matches = data.map((match) => {
+        let parsedDate: Date | null = null;
+
+        // Si dateHeure est un tableau de 5 nombres [yyyy, mm, dd, hh, mm]
+        if (Array.isArray(match.dateHeure) && match.dateHeure.length >= 3) {
+          const [year, month, day, hour = 0, minute = 0] = match.dateHeure;
+          parsedDate = new Date(year, month - 1, day, hour, minute);
+        }
+
+        return {
+          ...match,
+          dateHeure: parsedDate,
+        };
+      });
+
+      console.log('[loadMatches] Après conversion :', this.matches);
     },
     error: (err) => {
       console.error('Erreur lors du chargement des matchs', err);
@@ -66,11 +77,13 @@ export class MatchListComponent implements OnInit, OnDestroy {
 }
 
 
+
+
   onFiltreChange() {
     if (this.filtreSelectionne === 'RECENTS') {
       this.matchService.getRecents().subscribe({
         next: (data) => {
-          this.matches = data;
+          this.matches = data.map(this.formatMatch);
         },
         error: (err) => {
           console.error('Erreur lors du filtrage des matchs récents', err);
@@ -105,5 +118,13 @@ export class MatchListComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.wsSubscription?.unsubscribe();
     this.matchWebSocketService.disconnect();
+  }
+
+  private formatMatch(match: Match): Match {
+    const dateObj = match.dateHeure ? new Date(match.dateHeure) : null;
+    return {
+      ...match,
+      dateHeure: dateObj && !isNaN(dateObj.getTime()) ? dateObj : null
+    };
   }
 }
