@@ -2,7 +2,7 @@ export type Match = {
   id: number;
   equipeA: string;
   equipeB: string;
-  dateHeure: Date;
+  dateHeure: string | Date;
   lieu: string;
   scoreA: number;
   scoreB: number;
