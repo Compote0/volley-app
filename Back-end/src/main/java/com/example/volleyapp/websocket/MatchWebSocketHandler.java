@@ -14,28 +14,32 @@ import java.util.Set;
 public class MatchWebSocketHandler extends TextWebSocketHandler {
 
     private final Set<WebSocketSession> sessions = Collections.synchronizedSet(new HashSet<>());
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
+
+    public MatchWebSocketHandler(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
     @Override
-    public void afterConnectionEstablished(WebSocketSession session) {
+    public void afterConnectionEstablished(WebSocketSession session) throws Exception {
         sessions.add(session);
         System.out.println("Client connecté : " + session.getId());
     }
 
     @Override
-    public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
+    public void afterConnectionClosed(WebSocketSession session, CloseStatus status) throws Exception {
         sessions.remove(session);
         System.out.println("Client déconnecté : " + session.getId());
     }
 
     public void broadcast(String type, Object data) {
         try {
-            String payload = objectMapper.writeValueAsString(
-                    new WebSocketMessage(type, data)
-            );
+            String payload = objectMapper.writeValueAsString(new WebSocketMessage(type, data));
+            System.out.println("Broadcast message : " + payload);
             synchronized (sessions) {
                 for (WebSocketSession session : sessions) {
                     if (session.isOpen()) {
+                        System.out.println("Envoi du message au client : " + session.getId());
                         session.sendMessage(new TextMessage(payload));
                     }
                 }
@@ -48,11 +52,11 @@ public class MatchWebSocketHandler extends TextWebSocketHandler {
 
     // classe interne pour structurer les messages WebSocket
     private static class WebSocketMessage {
-        public String type;
+        public String event;
         public Object data;
 
-        public WebSocketMessage(String type, Object data) {
-            this.type = type;
+        public WebSocketMessage(String event, Object data) {
+            this.event = event;
             this.data = data;
         }
     }
