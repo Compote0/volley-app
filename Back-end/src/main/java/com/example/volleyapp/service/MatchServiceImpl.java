@@ -3,6 +3,7 @@ package com.example.volleyapp.service;
 import com.example.volleyapp.model.Match;
 import com.example.volleyapp.model.StatutMatch;
 import com.example.volleyapp.repository.MatchRepository;
+import com.example.volleyapp.websocket.MatchWebSocketHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -18,6 +19,9 @@ public class MatchServiceImpl implements MatchService {
 
     @Autowired
     private MatchRepository matchRepository;
+
+    @Autowired
+    private MatchWebSocketHandler webSocketHandler;
 
     @Override
     public List<Match> getAllMatches() {
@@ -46,11 +50,8 @@ public class MatchServiceImpl implements MatchService {
         match.setLieu(lieu);
         match.setScoreA(scoreA);
         match.setScoreB(scoreB);
-
-        // parse date string to LocalDateTime
         match.setDateHeure(LocalDateTime.parse(dateHeure));
 
-        // set statut
         try {
             match.setStatut(StatutMatch.valueOf(statut));
         } catch (IllegalArgumentException e) {
@@ -73,9 +74,12 @@ public class MatchServiceImpl implements MatchService {
             }
         }
 
-        return matchRepository.save(match);
-    }
+        Match savedMatch = matchRepository.save(match);
 
+        webSocketHandler.broadcast("match_created", savedMatch);
+
+        return savedMatch;
+    }
 
     @Override
     public Optional<Match> updateMatch(Long id, Match matchDetails) {
@@ -88,13 +92,21 @@ public class MatchServiceImpl implements MatchService {
             match.setScoreB(matchDetails.getScoreB());
             match.setStatut(matchDetails.getStatut());
             match.setImagePath(matchDetails.getImagePath());
-            return matchRepository.save(match);
+
+            Match updated = matchRepository.save(match);
+
+            webSocketHandler.broadcast("match_updated", updated);
+
+            return updated;
         });
     }
 
-
     @Override
     public void deleteMatch(Long id) {
-        matchRepository.deleteById(id);
+        matchRepository.findById(id).ifPresent(match -> {
+            matchRepository.deleteById(id);
+
+            webSocketHandler.broadcast("match_deleted", match);
+        });
     }
 }
