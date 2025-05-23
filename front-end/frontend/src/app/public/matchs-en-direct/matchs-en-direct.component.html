@@ -1,7 +1,11 @@
-<h2>Matchs en direct</h2>
-<ul>
-  <li *ngFor="let match of matchs">
-    {{ match.equipeA }} vs {{ match.equipeB }} — {{ match.scoreA }} :
-    {{ match.scoreB }} — {{ match.dateHeure | date : "short" }}
-  </li>
-</ul>
+<div class="animated-background"></div>
+
+<div class="live-match-container">
+  <h2>Matchs en direct</h2>
+  <ul class="live-match-list">
+    <li *ngFor="let match of matchs" class="live-match-item">
+      <div class="teams">{{ match.equipeA }} <span class="score">{{ match.scoreA }}</span> vs <span class="score">{{ match.scoreB }}</span> {{ match.equipeB }}</div>
+      <div class="datetime">{{ match.dateHeure | date : 'short' }}</div>
+    </li>
+  </ul>
+</div>
