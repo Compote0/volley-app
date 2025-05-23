@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatchService, Match } from '../../services/match.service';
+import { MatchService } from '../../services/match.service';
+import { Match } from '../../core/models/match.model';
 import { MatchWebSocketService } from '../../services/match-websocket.service';
 import { Subscription } from 'rxjs';
 import { RouterModule } from '@angular/router';
@@ -33,35 +34,30 @@ export class MatchsEnDirectComponent implements OnInit, OnDestroy {
 
   loadMatches() {
     this.matchService.getAll().subscribe((data) => {
-      this.matchs = data.filter((m: Match) => m.statut === 'EN_COURS');
+      this.matchs = data
+        .filter((m: Match) => m.statut === 'EN_COURS')
+        .map((m: Match) => {
+          return {
+            ...m,
+            dateHeure:
+              typeof m.dateHeure === 'string'
+                ? this.transformStringToDate(m.dateHeure)
+                : m.dateHeure,
+          };
+        });
     });
   }
 
+  transformStringToDate(dateStr: string): Date {
+    if (!dateStr) return new Date();
+    const parts = dateStr.split(',').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2], parts[3], parts[4]);
+  }
+
   ngOnDestroy() {
-    this.wsSub = this.matchWebSocketService.matchUpdates$.subscribe(
-      ({ event, data }) => {
-        switch (event) {
-          case 'match_created':
-            if (data.statut === 'EN_COURS') this.matchs.unshift(data);
-            break;
-          case 'match_updated':
-            if (data.statut === 'EN_COURS') {
-              const index = this.matchs.findIndex((m) => m.id === data.id);
-              if (index !== -1) {
-                this.matchs[index] = data;
-              } else {
-                this.matchs.unshift(data);
-              }
-            } else {
-              this.matchs = this.matchs.filter((m) => m.id !== data.id);
-            }
-            break;
-          case 'match_deleted':
-            this.matchs = this.matchs.filter((m) => m.id !== data.id);
-            break;
-        }
-      }
-    );
+    if (this.wsSub) {
+      this.wsSub.unsubscribe();
+    }
     this.matchWebSocketService.disconnect();
   }
 }

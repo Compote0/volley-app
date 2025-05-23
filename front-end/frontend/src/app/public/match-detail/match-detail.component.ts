@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { MatchService, Match } from '../../services/match.service';
+import { MatchService } from '../../services/match.service';
+import { Match } from '../../core/models/match.model';
 
 import { CommonModule } from '@angular/common';
 

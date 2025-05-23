@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatchService, Match } from '../../services/match.service';
+import { MatchService } from '../../services/match.service';
+import { Match } from '../../core/models/match.model';
 import { MatchWebSocketService } from '../../services/match-websocket.service';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -14,9 +15,9 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./match-list.component.css'],
 })
 export class MatchListComponent implements OnInit, OnDestroy {
-  matches: Match[] = [];
-  allMatches: Match[] = [];
   filtreSelectionne: string = 'TOUS';
+
+  matches: Match[] = [];
   private wsSubscription!: Subscription;
 
   constructor(
@@ -28,8 +29,8 @@ export class MatchListComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.loadMatches();
 
-    // Connexion WebSocket
     this.matchWebSocketService.connect();
+
     this.wsSubscription = this.matchWebSocketService.matchUpdates$.subscribe({
       next: ({ event, data }) => {
         switch (event) {
@@ -49,38 +50,33 @@ export class MatchListComponent implements OnInit, OnDestroy {
     });
   }
 
-  loadMatches(): void {
+  loadMatches() {
+    this.matchService.getAll().subscribe({
+      next: (data) => {
+        this.matches = data;
+      },
+      error: (err) => {
+        console.error('Erreur lors du chargement des matchs', err);
+      },
+    });
+  }
+
+  onFiltreChange() {
     if (this.filtreSelectionne === 'RECENTS') {
       this.matchService.getRecents().subscribe({
         next: (data) => {
           this.matches = data;
         },
         error: (err) => {
-          console.error('Erreur lors du chargement des matchs récents', err);
-        }
+          console.error('Erreur lors du filtrage des matchs récents', err);
+        },
       });
     } else {
-      this.matchService.getAll().subscribe({
-        next: (data) => {
-          this.matches = data;
-          this.allMatches = data;
-        },
-        error: (err) => {
-          console.error('Erreur lors du chargement des matchs', err);
-        }
-      });
+      this.loadMatches();
     }
   }
 
-  onFiltreChange(): void {
-    this.loadMatches();
-  }
-
-  ajouterMatch(): void {
-    this.router.navigate(['/admin/matchs/new']);
-  }
-
-  supprimerMatch(id: number): void {
+  supprimerMatch(id: number) {
     if (confirm('Voulez-vous vraiment supprimer ce match ?')) {
       this.matchService.delete(id).subscribe({
         next: () => {
@@ -88,13 +84,16 @@ export class MatchListComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           console.error('Erreur lors de la suppression du match', err);
-          alert('Erreur lors de la suppression.');
-        }
+        },
       });
     }
   }
 
-  modifierMatch(id: number): void {
+  ajouterMatch() {
+    this.router.navigate(['/admin/matchs/new']);
+  }
+
+  modifierMatch(id: number) {
     this.router.navigate(['/admin/matchs/edit', id]);
   }
 

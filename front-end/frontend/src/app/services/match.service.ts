@@ -1,18 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-export type Match = {
-  id: number;
-  equipeA: string;
-  equipeB: string;
-  dateHeure: string;
-  lieu: string;
-  scoreA: number;
-  scoreB: number;
-  statut: string;
-  imagePath?: string;
-};
+import { Match } from '../core/models/match.model';
 
 @Injectable({
   providedIn: 'root',
@@ -39,8 +28,8 @@ export class MatchService {
   }
 
   getRecents(): Observable<Match[]> {
-  return this.http.get<Match[]>('http://localhost:8080/api/matches/recents');
-}
+    return this.http.get<Match[]>('http://localhost:8080/api/matches/recents');
+  }
 
   update(id: number, match: Match): Observable<Match> {
     return this.http.put<Match>(`${this.apiUrl}/${id}`, match);
