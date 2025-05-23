@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatchService } from '../../services/match.service';
+import { ActivatedRoute } from '@angular/router';
+
 
 @Component({
   selector: 'app-match-form',
@@ -11,14 +13,17 @@ import { MatchService } from '../../services/match.service';
   templateUrl: './match-form.component.html',
   styleUrls: ['./match-form.component.css']
 })
-export class MatchFormComponent {
+export class MatchFormComponent implements OnInit {
   matchForm: FormGroup;
   selectedFile: File | null = null;
+   isEditing = false;
+   matchId: string | null = null; 
 
   constructor(
     private fb: FormBuilder,
     private matchService: MatchService,
-    private router: Router
+    public router: Router,
+    private route: ActivatedRoute
   ) {
     this.matchForm = this.fb.group({
       equipeA: ['', Validators.required],
@@ -31,6 +36,25 @@ export class MatchFormComponent {
       image: [null]
     });
   }
+  ngOnInit(): void {
+  this.route.paramMap.subscribe(params => {
+    this.matchId = params.get('id');
+
+    if (this.matchId) {
+      this.isEditing = true;
+      this.matchService.getById(+this.matchId).subscribe({
+        next: (match) => {
+          this.matchForm.patchValue(match);
+        },
+        error: (err) => {
+          console.error('Erreur chargement match :', err);
+          alert("Erreur de chargement du match");
+        }
+      });
+    }
+  });
+}
+
 
   onFileChange(event: any): void {
     const file = event.target.files[0];

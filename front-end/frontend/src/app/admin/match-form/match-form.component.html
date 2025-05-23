@@ -1,7 +1,8 @@
 <div class="animated-background"></div>
 
 <div class="form-container">
-  <h2>Créer un match</h2>
+  <h2>{{ isEditing ? 'Modifier un match' : 'Créer un match' }}</h2>
+
   <form [formGroup]="matchForm" (ngSubmit)="onSubmit()">
 
     <div class="form-group">
@@ -48,5 +49,9 @@
     </div>
 
     <button type="submit"><span>Enregistrer</span></button>
+    <button *ngIf="isEditing" (click)="router.navigate(['/matchs'])" class="cancel-button">
+  Annuler
+</button>
+
   </form>
 </div>
