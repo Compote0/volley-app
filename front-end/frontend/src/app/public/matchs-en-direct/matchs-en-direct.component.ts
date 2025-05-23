@@ -33,26 +33,46 @@ export class MatchsEnDirectComponent implements OnInit, OnDestroy {
   }
 
   loadMatches() {
-    this.matchService.getAll().subscribe((data) => {
-      this.matchs = data
-        .filter((m: Match) => m.statut === 'EN_COURS')
-        .map((m: Match) => {
-          return {
-            ...m,
-            dateHeure:
-              typeof m.dateHeure === 'string'
-                ? this.transformStringToDate(m.dateHeure)
-                : m.dateHeure,
-          };
-        });
-    });
-  }
+  this.matchService.getAll().subscribe((data) => {
+    this.matchs = data
+      .filter((m: Match) => m.statut === 'EN_COURS')
+      .map((m: Match) => {
+        let dateHeureFinale: Date;
+
+        if (Array.isArray(m.dateHeure)) {
+          // Tableau [YYYY, MM, DD, HH, mm]
+          const [year, month, day, hour = 0, minute = 0] = m.dateHeure;
+          dateHeureFinale = new Date(year, month - 1, day, hour, minute);
+        } else if (typeof m.dateHeure === 'string' || m.dateHeure instanceof Date) {
+          dateHeureFinale = new Date(m.dateHeure);
+        } else {
+          // Valeur null ou invalide
+          dateHeureFinale = new Date(); // Valeur par défaut : maintenant
+        }
+
+        return {
+          ...m,
+          dateHeure: dateHeureFinale,
+        };
+      });
+  });
+}
+
+
+
 
   transformStringToDate(dateStr: string): Date {
-    if (!dateStr) return new Date();
-    const parts = dateStr.split(',').map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2], parts[3], parts[4]);
+  if (!dateStr) return new Date('Invalid');
+  
+  const parts = dateStr.split(',').map(Number);
+  if (parts.length < 2 || parts.some(isNaN)) {
+    return new Date('Invalid');
   }
+
+  const [year, month, day = 1, hour = 0, minute = 0] = parts;
+  return new Date(year, month - 1, day, hour, minute);
+}
+
 
   ngOnDestroy() {
     if (this.wsSub) {
