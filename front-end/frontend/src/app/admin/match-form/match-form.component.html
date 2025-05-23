@@ -1,51 +1,38 @@
+<!-- Fond animé -->
 <div class="animated-background"></div>
 
+<!-- Formulaire de création de match -->
 <div class="form-container">
   <h2>Créer un match</h2>
   <form [formGroup]="matchForm" (ngSubmit)="onSubmit()">
+
     <div class="form-group">
-      <label>Équipe A</label>
-      <input type="text" formControlName="equipeA" />
+      <label for="equipeA">Équipe A</label>
+      <input id="equipeA" formControlName="equipeA" type="text" />
     </div>
 
     <div class="form-group">
-      <label>Équipe B</label>
-      <input type="text" formControlName="equipeB" />
+      <label for="equipeB">Équipe B</label>
+      <input id="equipeB" formControlName="equipeB" type="text" />
     </div>
 
     <div class="form-group">
-      <label>Date et Heure</label>
-      <input type="datetime-local" formControlName="dateHeure" />
+      <label for="dateHeure">Date et heure</label>
+      <input id="dateHeure" formControlName="dateHeure" type="datetime-local" />
     </div>
 
     <div class="form-group">
-      <label>Lieu</label>
-      <input type="text" formControlName="lieu" />
-    </div>
-
-    <div class="form-group">
-      <label>Score Équipe A</label>
-      <input type="number" formControlName="scoreA" />
-    </div>
-
-    <div class="form-group">
-      <label>Score Équipe B</label>
-      <input type="number" formControlName="scoreB" />
-    </div>
-
-    <div class="form-group">
-      <label>Statut</label>
-      <select formControlName="statut">
+      <label for="statut">Statut</label>
+      <select id="statut" formControlName="statut">
         <option value="EN_COURS">En cours</option>
         <option value="TERMINE">Terminé</option>
       </select>
     </div>
 
     <div class="form-group custom-file">
-  <label for="fileUpload">Image</label>
-  <input id="fileUpload" type="file" (change)="onFileChange($event)" />
-</div>
-
+      <label for="fileUpload">Image</label>
+      <input id="fileUpload" type="file" (change)="onFileChange($event)" />
+    </div>
 
     <button type="submit"><span>Enregistrer</span></button>
   </form>
