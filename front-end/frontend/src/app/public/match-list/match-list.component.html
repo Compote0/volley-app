@@ -12,7 +12,12 @@
 
   <div class="match-grid">
     <div class="match-card" *ngFor="let match of matches">
-      <img [src]="match.imagePath || 'assets/default-match.jpg'" alt="Image du match" class="match-image" />
+      <div class="image-container">
+        <img [src]="match.imagePath || '/front-end/frontend/assets/default-match.jpg'" alt="Image du match" class="match-image" />
+        <div class="match-status" [ngClass]="{'en-cours': match.statut === 'EN_COURS', 'termine': match.statut === 'TERMINE'}">
+          {{ match.statut }}
+        </div>
+      </div>
       <div class="match-info">
         <h3>
           {{ match.equipeA }} <span class="vs">vs</span> {{ match.equipeB }}
@@ -22,7 +27,6 @@
         <p><strong>Date :</strong> {{ match.dateHeure | date:'dd/MM/yyyy HH:mm' }}</p>
         <p><strong>Lieu :</strong> {{ match.lieu }}</p>
         <p><strong>Score :</strong> <span class="score">{{ match.scoreA }} - {{ match.scoreB }}</span></p>
-        <p><strong>Statut :</strong> {{ match.statut }}</p>
       </div>
     </div>
   </div>
