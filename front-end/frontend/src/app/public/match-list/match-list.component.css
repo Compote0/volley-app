@@ -19,6 +19,14 @@
   opacity: 0.5;
 }
 
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+
 .add-button {
   background-color: #00cc99;
   color: white;
