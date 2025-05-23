@@ -19,6 +19,7 @@ export class MatchListComponent implements OnInit, OnDestroy {
 
   matches: Match[] = [];
   private wsSubscription!: Subscription;
+  wsService: any;
 
   constructor(
     private matchService: MatchService,
@@ -26,39 +27,44 @@ export class MatchListComponent implements OnInit, OnDestroy {
     private router: Router
   ) {}
 
-  ngOnInit(): void {
-    this.loadMatches();
+  ngOnInit() {
+  this.loadMatches();
 
-    this.matchWebSocketService.connect();
+  this.matchWebSocketService.connect();
 
-    this.wsSubscription = this.matchWebSocketService.matchUpdates$.subscribe({
-      next: ({ event, data }) => {
-        switch (event) {
-          case 'match_created':
+  this.wsSubscription = this.matchWebSocketService.matchUpdates$.subscribe(
+    ({ event, data }) => {
+      switch (event) {
+        case 'match_created':
+          this.matches.unshift(data);
+          break;
+        case 'match_updated':
+          const index = this.matches.findIndex(m => m.id === data.id);
+          if (index !== -1) {
+            this.matches[index] = data;
+          } else {
             this.matches.unshift(data);
-            break;
-          case 'match_updated':
-            this.matches = this.matches.map((m) =>
-              m.id === data.id ? data : m
-            );
-            break;
-          case 'match_deleted':
-            this.matches = this.matches.filter((m) => m.id !== data.id);
-            break;
-        }
-      },
-    });
-  }
+          }
+          this.matches = [...this.matches]; 
+          break;
+        case 'match_deleted':
+          this.matches = this.matches.filter(m => m.id !== data.id);
+          break;
+      }
+    }
+  );
+}
+
 
   loadMatches() {
-  this.matchService.getAll().subscribe({
-    next: (data) => {
-      console.log('[loadMatches] Données brutes reçues :', data);
-      this.matches = data.map((match) => ({
-        ...match,
-        dateHeure: new Date(match.dateHeure)  // Juste pour forcer l'objet Date si besoin
-      }));
-    },
+    this.matchService.getAll().subscribe({
+      next: (data) => {
+        console.log('[loadMatches] Données brutes reçues :', data);
+        this.matches = data.map((match) => ({
+          ...match,
+          dateHeure: new Date(match.dateHeure)  // Juste pour forcer l'objet Date si besoin
+        }));
+      },
     error: (err) => {
       console.error('Erreur lors du chargement des matchs', err);
     },
