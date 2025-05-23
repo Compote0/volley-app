@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from './services/auth.guard';
 
 export const routes: Routes = [
   {
@@ -8,11 +9,12 @@ export const routes: Routes = [
   },
   {
     path: 'matchs',
+    canActivate: [AuthGuard],
+    data: { role: 'ROLE_ADMIN' },
     loadComponent: () =>
-      import('./public/match-list/match-list.component').then(
-        (m) => m.MatchListComponent
-      ),
-  },
+      import('./public/match-list/match-list.component').then(m => m.MatchListComponent)
+  }
+  ,
   {
     path: 'matchs/:id',
     loadComponent: () =>

@@ -46,10 +46,10 @@ export class LoginComponent {
         };
 
         localStorage.setItem('loggedIn', 'true');
-        localStorage.setItem('user', JSON.stringify(user)); // 🟢 ici on stringify bien
+        localStorage.setItem('user', JSON.stringify(user));
 
         this.loginFailed = false;
-        this.router.navigate(['/matchs']);
+        this.router.navigate(['/matchs-en-direct']);
       },
       error: () => {
         this.loginFailed = true;
