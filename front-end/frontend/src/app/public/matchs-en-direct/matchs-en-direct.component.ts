@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { MatchService, Match } from '../../services/match.service';
 import { MatchWebSocketService } from '../../services/match-websocket.service';
 import { Subscription } from 'rxjs';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-matchs-en-direct',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './matchs-en-direct.component.html',
   styleUrls: ['./matchs-en-direct.component.css'],
 })

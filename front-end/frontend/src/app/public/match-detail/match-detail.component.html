@@ -1,7 +1,17 @@
-<div *ngIf="match">
-  <h2>Détails du match</h2>
-  <p>{{ match.equipeA }} vs {{ match.equipeB }}</p>
-  <p>Date : {{ match.dateHeure | date : "full" }}</p>
-  <p>Lieu : {{ match.lieu }}</p>
-  <p>Score : {{ match.scoreA }} - {{ match.scoreB }}</p>
+<div class="animated-background"></div>
+
+<div class="match-detail-container" *ngIf="match">
+  <h2 class="title">Détails du match</h2>
+
+  <div class="match-detail-card">
+    <p class="teams">
+      <span class="equipe">{{ match.equipeA }}</span>
+      <span class="vs">vs</span>
+      <span class="equipe">{{ match.equipeB }}</span>
+    </p>
+
+    <p class="info"><strong>Date :</strong> {{ match.dateHeure | date : "full" }}</p>
+    <p class="info"><strong>Lieu :</strong> {{ match.lieu }}</p>
+    <p class="info score"><strong>Score :</strong> {{ match.scoreA }} - {{ match.scoreB }}</p>
+  </div>
 </div>

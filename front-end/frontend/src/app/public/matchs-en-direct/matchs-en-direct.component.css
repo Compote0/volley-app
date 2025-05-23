@@ -30,6 +30,11 @@
   box-shadow: 0 0 30px rgba(255, 0, 255, 0.2);
   text-align: center;
 }
+.live-match-item:hover {
+  background-color: rgba(0, 255, 255, 0.1);
+  transform: scale(1.02);
+  transition: all 0.3s ease;
+}
 
 .live-match-container h2 {
   font-size: 2rem;

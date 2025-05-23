@@ -1,17 +1,30 @@
 <div class="animated-background"></div>
 
 <div class="match-list-container">
-  <h2>Matchs Terminés</h2>
+  <h2 class="title">Matchs Terminés</h2>
+
   <div *ngIf="matches.length === 0" class="no-match-message">
     Aucun match terminé à afficher.
   </div>
+
   <div class="match-grid">
     <div class="match-card" *ngFor="let match of matches">
-      <h3>{{ match.equipeA }} vs {{ match.equipeB }}</h3>
-      <p><strong>Date :</strong> {{ match.dateHeure | date:'dd/MM/yyyy HH:mm' }}</p>
-      <p><strong>Lieu :</strong> {{ match.lieu }}</p>
-      <p><strong>Score :</strong> {{ match.scoreA }} - {{ match.scoreB }}</p>
-      <img *ngIf="match.imageUrl" [src]="match.imageUrl" alt="Illustration match" />
+      <div class="match-header">
+        <h3>
+          <span class="team">{{ match.equipeA }}</span>
+          <span class="vs">vs</span>
+          <span class="team">{{ match.equipeB }}</span>
+        </h3>
+      </div>
+      <p class="info"><strong>Date :</strong> {{ match.dateHeure | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p class="info"><strong>Lieu :</strong> {{ match.lieu }}</p>
+      <p class="score"><strong>Score :</strong> {{ match.scoreA }} - {{ match.scoreB }}</p>
+      <img
+        *ngIf="match.imagePath"
+        [src]="match.imagePath"
+        alt="Illustration match"
+        class="match-image"
+      />
     </div>
   </div>
 </div>
