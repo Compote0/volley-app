@@ -43,10 +43,9 @@ public class SecurityConfig {
                             String username = authentication.getName();
                             String role = authentication.getAuthorities().stream()
                                     .findFirst()
-                                    .map(GrantedAuthority::getAuthority) // Ex: "ROLE_ADMIN"
+                                    .map(GrantedAuthority::getAuthority)
                                     .orElse("ROLE_USER");
 
-                            // Pas de nettoyage, on l’envoie tel quel
                             String json = String.format("{\"username\":\"%s\", \"role\":\"%s\"}", username, role);
                             response.getWriter().write(json);
                             response.getWriter().flush();

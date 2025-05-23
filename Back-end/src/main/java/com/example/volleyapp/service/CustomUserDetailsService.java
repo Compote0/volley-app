@@ -20,7 +20,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         return User.builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                .roles(user.getRole()) // Assure-toi que c’est bien "USER", "ADMIN", etc.
+                .roles(user.getRole())
                 .build();
     }
 }
