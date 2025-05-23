@@ -51,38 +51,20 @@ export class MatchListComponent implements OnInit, OnDestroy {
   }
 
   loadMatches() {
-    this.matchService.getAll().subscribe({
-      next: (data) => {
-        this.matches = data.map((match) => {
-          // Vérifier que dateHeure est une chaîne, sinon on garde la valeur
-          if (typeof match.dateHeure === 'string') {
-            // Convertir la chaîne en tableau de nombres
-            const parts = match.dateHeure.split(',').map(Number);
-            // Ajuster le mois -1 car JS commence à 0 pour les mois
-            if (parts.length >= 2) {
-              parts[1] = parts[1] - 1;
-            }
-            // Créer la date en passant les arguments un par un
-            const date = new Date(
-              parts[0],
-              parts[1],
-              parts[2] || 1,
-              parts[3] || 0,
-              parts[4] || 0
-            );
-            return {
-              ...match,
-              dateHeure: date,
-            };
-          }
-          return match;
-        });
-      },
-      error: (err) => {
-        console.error('Erreur lors du chargement des matchs', err);
-      },
-    });
-  }
+  this.matchService.getAll().subscribe({
+    next: (data) => {
+      console.log('[loadMatches] Données brutes reçues :', data);
+      this.matches = data.map((match) => ({
+        ...match,
+        dateHeure: new Date(match.dateHeure)  // Juste pour forcer l'objet Date si besoin
+      }));
+    },
+    error: (err) => {
+      console.error('Erreur lors du chargement des matchs', err);
+    },
+  });
+}
+
 
   onFiltreChange() {
     if (this.filtreSelectionne === 'RECENTS') {
