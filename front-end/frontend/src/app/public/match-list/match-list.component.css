@@ -45,6 +45,10 @@
   color: white;
 }
 
+button::before {
+  z-index: -1;
+}
+
 .match-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -145,4 +149,32 @@
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.filtre-label {
+  font-weight: bold;
+  margin-right: 0.3rem;
+  color: #fff;
+}
+
+.filtre-select {
+  background-color: transparent;
+  color: #ff00cc;
+  border: 2px solid #ff00cc;
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.filtre-select:hover {
+  background-color: #ff00cc;
+  color: white;
 }

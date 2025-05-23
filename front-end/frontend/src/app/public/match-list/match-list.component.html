@@ -4,19 +4,17 @@
   <div class="header-row">
   <h2>Liste des matchs</h2>
 
-  <div>
-    <!-- match-list.component.html -->
-<div class="filter-bar">
-  <label for="filtre">Filtrer :</label>
-  <select [(ngModel)]="filtreSelectionne" (change)="onFiltreChange()">
-    <option value="TOUS">Tous les matchs</option>
-    <option value="RECENTS">Matchs des 7 derniers jours</option>
-  </select>
-</div>
+  <div class="right-controls">
+    <label for="filtre" class="filtre-label">Filtrer :</label>
+    <select id="filtre" [(ngModel)]="filtreSelectionne" (change)="onFiltreChange()" class="filtre-select">
+      <option value="TOUS">Tous les matchs</option>
+      <option value="RECENTS">Matchs des 7 derniers jours</option>
+    </select>
 
     <button class="add-button" (click)="ajouterMatch()">➕ Ajouter un match</button>
   </div>
 </div>
+
 
 
   <div *ngIf="matches.length === 0" class="no-match-message">
