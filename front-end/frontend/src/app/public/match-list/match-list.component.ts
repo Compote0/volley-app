@@ -18,6 +18,7 @@ export class MatchListComponent implements OnInit, OnDestroy {
   filtreSelectionne: string = 'TOUS';
   matches: Match[] = [];
   private wsSubscription!: Subscription;
+  wsService: any;
 
   constructor(
     private matchService: MatchService,
