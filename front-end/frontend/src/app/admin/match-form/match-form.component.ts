@@ -9,6 +9,7 @@ import {
 import { Router } from '@angular/router';
 import { MatchService } from '../../services/match.service';
 import { ActivatedRoute } from '@angular/router';
+import { Match } from '../../core/models/match.model';
 
 @Component({
   selector: 'app-match-form',
@@ -78,10 +79,13 @@ export class MatchFormComponent implements OnInit {
       const formValue = this.matchForm.value;
 
       if (this.isEditing && this.matchId) {
-        const updatedMatch = {
-          ...formValue,
+        // Exclure la propriété 'image' avant update, car update attend un objet JSON, pas multipart
+        const { image, ...rest } = formValue;
+
+        const updatedMatch: Match = {
+          ...rest,
           id: +this.matchId,
-          imagePath: null,
+          imagePath: null, // ou tu peux garder la valeur précédente si tu veux
         };
 
         this.matchService.update(+this.matchId, updatedMatch).subscribe({
@@ -95,18 +99,20 @@ export class MatchFormComponent implements OnInit {
           },
         });
       } else {
+        // Création avec fichier via FormData
         const formData = new FormData();
-        // Ajout en convertissant tout en string
         for (const key in formValue) {
           if (formValue.hasOwnProperty(key) && formValue[key] !== null) {
-            formData.append(key, formValue[key].toString());
+            // Convertir en string sauf pour l'image
+            if (key !== 'image') {
+              formData.append(key, formValue[key].toString());
+            }
           }
         }
         if (this.selectedFile) {
           formData.append('image', this.selectedFile);
         }
 
-        // APPEL corrigé ici
         this.matchService.create(formData).subscribe({
           next: () => {
             alert('Match créé avec succès !');
