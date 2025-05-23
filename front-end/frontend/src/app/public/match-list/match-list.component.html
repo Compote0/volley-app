@@ -3,22 +3,27 @@
 <div class="match-list-container">
   <div class="header-row">
     <h2>Liste des matchs</h2>
-
-    <!-- Bouton visible uniquement si le lien y mène (pas besoin de condition ici) -->
     <button class="add-button" (click)="ajouterMatch()">➕ Ajouter un match</button>
+  </div>
+
+  <div *ngIf="matches.length === 0" class="no-match-message">
+    Aucun match disponible pour le moment.
   </div>
 
   <div class="match-grid">
     <div class="match-card" *ngFor="let match of matches">
-      <h3>
-    {{ match.equipeA }} <span class="vs">vs</span> {{ match.equipeB }}
-    <span class="edit-icon" (click)="modifierMatch(match.id)" title="Modifier">✏️</span>
-    <span class="delete-icon" (click)="supprimerMatch(match.id)" title="Supprimer">🗑️</span>
-  </h3>
-
-      <p><strong>Date :</strong> {{ match.dateHeure | date:'dd/MM/yyyy HH:mm' }}</p>
-      <p><strong>Lieu :</strong> {{ match.lieu }}</p>
-      <p><strong>Score :</strong> <span class="score">{{ match.scoreA }} - {{ match.scoreB }}</span></p>
+      <img [src]="match.imagePath || 'assets/default-match.jpg'" alt="Image du match" class="match-image" />
+      <div class="match-info">
+        <h3>
+          {{ match.equipeA }} <span class="vs">vs</span> {{ match.equipeB }}
+          <span class="edit-icon" (click)="modifierMatch(match.id)" title="Modifier">✏️</span>
+          <span class="delete-icon" (click)="supprimerMatch(match.id)" title="Supprimer">🗑️</span>
+        </h3>
+        <p><strong>Date :</strong> {{ match.dateHeure | date:'dd/MM/yyyy HH:mm' }}</p>
+        <p><strong>Lieu :</strong> {{ match.lieu }}</p>
+        <p><strong>Score :</strong> <span class="score">{{ match.scoreA }} - {{ match.scoreB }}</span></p>
+        <p><strong>Statut :</strong> {{ match.statut }}</p>
+      </div>
     </div>
   </div>
 </div>
